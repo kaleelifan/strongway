@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strong Way Facility Management W.L.L | Qatar</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans + Playfair Display for luxury architectural styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Dynamic Color Palette Rotation (Changes Automatically Every Visit / Refresh) -->
+    <script>
+        (function () {
+            const palettes = [
+                {
+                    // 1. Emerald & Champagne Gold
+                    primaryRgb: '11 110 102',       primaryHex: '#0B6E66',
+                    primaryDarkRgb: '20 184 166',   primaryDarkHex: '#14B8A6',
+                    accentRgb: '200 138 46',        accentHex: '#C88A2E',
+                    accentLightRgb: '232 184 90',   accentLightHex: '#E8B85A',
+                    deepRgb: '6 63 58',             accentDeepRgb: '138 87 19',
+                    heroRgb: '6 19 23'
+                },
+                {
+                    // 2. Royal Sapphire & Warm Gold
+                    primaryRgb: '29 78 216',        primaryHex: '#1D4ED8',
+                    primaryDarkRgb: '59 130 246',   primaryDarkHex: '#3B82F6',
+                    accentRgb: '217 119 6',         accentHex: '#D97706',
+                    accentLightRgb: '245 158 11',   accentLightHex: '#F59E0B',
+                    deepRgb: '23 37 84',            accentDeepRgb: '146 64 14',
+                    heroRgb: '7 16 36'
+                },
+                {
+                    // 3. Qatar Burgundy & Burnished Gold
+                    primaryRgb: '138 21 56',        primaryHex: '#8A1538',
+                    primaryDarkRgb: '225 29 72',    primaryDarkHex: '#E11D48',
+                    accentRgb: '198 146 58',        accentHex: '#C6923A',
+                    accentLightRgb: '240 198 107',  accentLightHex: '#F0C66B',
+                    deepRgb: '76 5 25',             accentDeepRgb: '133 88 21',
+                    heroRgb: '26 6 14'
+                },
+                {
+                    // 4. Imperial Indigo & Cyan Platinum
+                    primaryRgb: '67 56 202',        primaryHex: '#4338CA',
+                    primaryDarkRgb: '129 140 248',  primaryDarkHex: '#818CF8',
+                    accentRgb: '8 145 178',         accentHex: '#0891B2',
+                    accentLightRgb: '34 211 238',   accentLightHex: '#22D3EE',
+                    deepRgb: '30 27 75',            accentDeepRgb: '21 94 117',
+                    heroRgb: '11 10 31'
+                },
+                {
+                    // 5. Forest Jade & Copper Bronze
+                    primaryRgb: '21 128 61',        primaryHex: '#15803D',
+                    primaryDarkRgb: '34 197 94',    primaryDarkHex: '#22C55E',
+                    accentRgb: '180 83 9',          accentHex: '#B45309',
+                    accentLightRgb: '245 158 11',   accentLightHex: '#F59E0B',
+                    deepRgb: '20 83 45',            accentDeepRgb: '120 53 15',
+                    heroRgb: '6 23 14'
+                },
+                {
+                    // 6. Deep Ocean Cyan & Sunset Amber
+                    primaryRgb: '14 116 144',       primaryHex: '#0E7490',
+                    primaryDarkRgb: '6 182 212',    primaryDarkHex: '#06B6D4',
+                    accentRgb: '217 119 6',         accentHex: '#D97706',
+                    accentLightRgb: '251 191 36',   accentLightHex: '#FBBF24',
+                    deepRgb: '22 78 99',            accentDeepRgb: '146 64 14',
+                    heroRgb: '5 21 28'
+                }
+            ];
+
+            let nextIndex = 0;
+            try {
+                const lastIndex = parseInt(localStorage.getItem('sw_color_palette_idx'), 10);
+                nextIndex = Number.isNaN(lastIndex) ? 0 : (lastIndex + 1) % palettes.length;
+                localStorage.setItem('sw_color_palette_idx', String(nextIndex));
+            } catch (e) {
+                nextIndex = Math.floor(Math.random() * palettes.length);
+            }
+
+            const p = palettes[nextIndex];
+            const root = document.documentElement;
+            root.style.setProperty('--brand-primary', p.primaryRgb);
+            root.style.setProperty('--brand-primary-dark', p.primaryDarkRgb);
+            root.style.setProperty('--brand-accent', p.accentRgb);
+            root.style.setProperty('--brand-accent-light', p.accentLightRgb);
+            root.style.setProperty('--brand-deep', p.deepRgb);
+            root.style.setProperty('--brand-accent-deep', p.accentDeepRgb);
+            root.style.setProperty('--brand-hero', p.heroRgb);
+            root.style.setProperty('--hex-primary', p.primaryHex);
+            root.style.setProperty('--hex-primary-dark', p.primaryDarkHex);
+            root.style.setProperty('--hex-accent', p.accentHex);
+            root.style.setProperty('--hex-accent-light', p.accentLightHex);
+        })();
+    </script>
+
+    <!-- Tailwind Config for Dynamic Brand Colors and Dark Mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            teal: 'rgb(var(--brand-primary) / <alpha-value>)',
+                            'teal-dark': 'rgb(var(--brand-primary-dark) / <alpha-value>)',
+                            amber: 'rgb(var(--brand-accent) / <alpha-value>)',
+                            'amber-light': 'rgb(var(--brand-accent-light) / <alpha-value>)',
+                            deep: 'rgb(var(--brand-deep) / <alpha-value>)',
+                            'accent-deep': 'rgb(var(--brand-accent-deep) / <alpha-value>)',
+                            hero: 'rgb(var(--brand-hero) / <alpha-value>)',
+                            obsidian: '#070B12',
+                            surface: '#0F1623',
+                            ivory: '#F7F5F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Pre-load Dark Mode Script to Prevent FOUC (Flash of Unstyled Content) -->
+    <script>
+        // Check time: Night is between 18:00 (6 PM) and 06:00 (6 AM)
+        const hour = new Date().getHours();
+        const isNight = hour >= 18 || hour < 6;
+        const storedTheme = localStorage.getItem('theme');
+
+        if (storedTheme === 'dark' || (!storedTheme && isNight)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <style>
+        :root {
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Scroll Progress Indicator */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 60;
+            background: linear-gradient(90deg, var(--hex-primary), var(--hex-primary-dark), var(--hex-accent-light));
+            box-shadow: 0 0 12px rgb(var(--brand-primary-dark) / 0.55);
+            transition: width 0.08s linear;
+        }
+
+        /* Architectural Grid Background */
+        .bg-arch-grid {
+            background-image:
+                linear-gradient(to right, rgb(var(--brand-primary) / 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgb(var(--brand-primary) / 0.055) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
+        .dark .bg-arch-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
+
+        /* Floating Architectural Glass Navbar */
+        .nav-shell {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgb(var(--brand-primary) / 0.14);
+            box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+            transition: all 0.45s var(--ease-out-expo);
+        }
+        .dark .nav-shell {
+            background: rgba(11, 17, 29, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+        }
+        .nav-scrolled .nav-shell {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgb(var(--brand-primary) / 0.22);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+        }
+        .dark .nav-scrolled .nav-shell {
+            background: rgba(7, 11, 18, 0.92);
+            border-color: rgb(var(--brand-primary-dark) / 0.26);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Active Nav Link */
+        .nav-link.active {
+            color: var(--hex-primary);
+        }
+        .dark .nav-link.active {
+            color: var(--hex-accent-light);
+        }
+        .nav-link.active .nav-underline {
+            width: 100%;
+        }
+
+        /* Animated Luxury Gradient Text */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .text-gradient {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            background: linear-gradient(120deg, var(--hex-primary) 0%, var(--hex-accent) 50%, var(--hex-primary) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 7s ease infinite;
+        }
+        .dark .text-gradient {
+            background: linear-gradient(120deg, var(--hex-primary-dark) 0%, var(--hex-accent-light) 50%, var(--hex-primary-dark) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 7s ease infinite;
+        }
+
+        /* Hero Cinematic Staggered Reveal */
+        @keyframes heroRise {
+            0% {
+                opacity: 0;
+                transform: translateY(36px);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+        .hero-stagger {
+            opacity: 0;
+            animation: heroRise 1.05s var(--ease-out-expo) forwards;
+        }
+        .hero-delay-1 { animation-delay: 0.12s; }
+        .hero-delay-2 { animation-delay: 0.28s; }
+        .hero-delay-3 { animation-delay: 0.46s; }
+        .hero-delay-4 { animation-delay: 0.64s; }
+
+        /* Scroll Indicator Line Animation */
+        @keyframes scrollLine {
+            0% { transform: translateY(-100%); opacity: 0; }
+            35% { opacity: 1; }
+            100% { transform: translateY(200%); opacity: 0; }
+        }
+        .scroll-line-dot {
+            animation: scrollLine 2.1s var(--ease-smooth) infinite;
+        }
+
+        /* Ambient Drifting Orbs */
+        @keyframes orbDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(26px, -22px) scale(1.06); }
+            66% { transform: translate(-18px, 18px) scale(0.95); }
+        }
+        .animate-orb {
+            animation: orbDrift 14s ease-in-out infinite;
+        }
+        .animate-orb-slow {
+            animation: orbDrift 19s ease-in-out infinite reverse;
+        }
+
+        /* Shimmer Sweep Button */
+        .btn-sheen {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .btn-sheen::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+            transform: skewX(-24deg);
+            transition: left 0.75s var(--ease-out-expo);
+            pointer-events: none;
+        }
+        .btn-sheen:hover::after {
+            left: 135%;
+        }
+
+        /* Scroll Reveal System */
+        .reveal {
+            opacity: 0;
+            transform: translateY(34px);
+            transition:
+                opacity 0.85s var(--ease-out-expo),
+                transform 0.85s var(--ease-out-expo),
+                filter 0.85s var(--ease-out-expo);
+            will-change: opacity, transform;
+        }
+        .reveal-left {
+            transform: translateX(-38px);
+        }
+        .reveal-right {
+            transform: translateX(38px);
+        }
+        .reveal-scale {
+            transform: scale(0.93) translateY(20px);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* Spotlight & Architectural Service Cards */
+        .services-grid {
+            counter-reset: service-index;
+        }
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            transition: opacity 0.85s var(--ease-out-expo), transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo), border-color 0.35s ease;
+        }
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(360px circle at var(--mouse-x) var(--mouse-y), rgb(var(--brand-primary-dark) / 0.14), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .dark .spotlight-card::before {
+            background: radial-gradient(360px circle at var(--mouse-x) var(--mouse-y), rgb(var(--brand-accent-light) / 0.14), transparent 65%);
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+        .spotlight-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 50px -12px rgb(var(--brand-primary) / 0.2);
+            border-color: rgb(var(--brand-primary) / 0.38);
+        }
+        .dark .spotlight-card:hover {
+            box-shadow: 0 26px 56px -14px rgba(0, 0, 0, 0.65);
+            border-color: rgb(var(--brand-accent-light) / 0.38);
+        }
+
+        /* Pure CSS Decorative Architectural Index on Service Cards */
+        .service-card {
+            counter-increment: service-index;
+        }
+        .service-card::after {
+            content: "0" counter(service-index);
+            position: absolute;
+            top: 1.4rem;
+            right: 1.5rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: rgb(var(--brand-primary) / 0.17);
+            transition: color 0.4s ease, transform 0.4s var(--ease-out-expo);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .dark .service-card::after {
+            color: rgba(255, 255, 255, 0.1);
+        }
+        .service-card:hover::after {
+            color: rgb(var(--brand-accent) / 0.68);
+            transform: translateY(-2px);
+        }
+
+        .service-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--hex-primary), var(--hex-accent-light));
+            transition: width 0.55s var(--ease-out-expo);
+        }
+        .service-card:hover .service-top-bar {
+            width: 100%;
+        }
+
+        .service-icon-wrapper {
+            transition: transform 0.5s var(--ease-out-expo), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .service-card:hover .service-icon-wrapper {
+            background: linear-gradient(135deg, var(--hex-primary), var(--hex-primary-dark));
+            color: #ffffff;
+            transform: scale(1.08) rotate(-4deg);
+            box-shadow: 0 12px 24px -6px rgb(var(--brand-primary) / 0.45);
+        }
+
+        /* About Bento Tilt Cards */
+        .bento-card {
+            transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), border-color 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        .bento-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Leadership Portrait Luxury Frame & Sheen */
+        .leader-frame::before {
+            content: '';
+            position: absolute;
+            top: -120%;
+            left: -60%;
+            width: 70%;
+            height: 280%;
+            background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+            transform: rotate(22deg);
+            transition: left 0.9s var(--ease-out-expo);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .leader-card:hover .leader-frame::before {
+            left: 140%;
+        }
+
+        /* Project Cards Smooth Grid Expansion */
+        .project-card img {
+            transition: transform 0.95s var(--ease-out-expo), filter 0.6s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.92);
+        }
+        .project-overlay {
+            background: linear-gradient(to top, rgba(7, 11, 18, 0.94) 0%, rgba(7, 11, 18, 0.42) 48%, rgba(7, 11, 18, 0.08) 100%);
+        }
+        .project-desc-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.5s var(--ease-out-expo), opacity 0.45s ease;
+        }
+        .project-card:hover .project-desc-wrap {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .project-desc-inner {
+            overflow: hidden;
+        }
+
+        /* Seamless Clients Marquee */
+        @keyframes marqueeLoop {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeLoop 32s linear infinite;
+            will-change: transform;
+        }
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* WhatsApp Multi-Ring Radar Pulse */
+        @keyframes waPulse {
+            0% { transform: scale(1); opacity: 0.65; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+        .whatsapp-btn::before,
+        .whatsapp-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: rgba(34, 197, 94, 0.55);
+            z-index: -1;
+            animation: waPulse 2.4s var(--ease-smooth) infinite;
+        }
+        .whatsapp-btn::after {
+            animation-delay: 1.2s;
+        }
+
+        /* Mobile Menu Smooth Drawer */
+        #mobile-menu {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: max-height 0.45s var(--ease-out-expo), opacity 0.35s ease;
+        }
+        #mobile-menu.is-open {
+            max-height: 520px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Theme Icon Spin */
+        .theme-spin {
+            animation: spinOnce 0.5s var(--ease-out-expo);
+        }
+        @keyframes spinOnce {
+            0% { transform: rotate(-120deg) scale(0.75); opacity: 0.4; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-brand-ivory dark:bg-brand-obsidian text-slate-800 dark:text-slate-200 flex flex-col min-h-screen transition-colors duration-500 selection:bg-brand-teal selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 pt-4 transition-all duration-500" id="navbar">
+        <div class="container mx-auto nav-shell rounded-2xl px-5 sm:px-7 py-3.5 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-3.5 group">
+                <div class="relative flex items-center justify-center rounded-xl p-1 transition-transform duration-500 group-hover:scale-105">
+                    <img src="images/logo.png" alt="Strong Way Logo" class="h-11 object-contain" onerror="this.src='https://placehold.co/100x100/0B6E66/ffffff?text=Logo'">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-base sm:text-lg leading-tight text-slate-900 dark:text-white tracking-[0.08em] transition-colors">STRONG WAY</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold text-brand-teal dark:text-brand-teal-dark tracking-[0.22em] transition-colors">FACILITY MANAGEMENT</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-7 font-semibold text-[13px] tracking-[0.06em] uppercase">
+                <a href="#home" class="nav-link text-slate-700 dark:text-slate-300 hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors relative py-1 group">Home
+                    <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber transition-all duration-300 group-hover:w-full rounded-full"></span>
+                </a>
+                <a href="#about" class="nav-link text-slate-700 dark:text-slate-300 hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors relative py-1 group">About Us
+                    <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber transition-all duration-300 group-hover:w-full rounded-full"></span>
+                </a>
+                <a href="#services" class="nav-link text-slate-700 dark:text-slate-300 hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors relative py-1 group">Services
+                    <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber transition-all duration-300 group-hover:w-full rounded-full"></span>
+                </a>
+                <a href="#projects" class="nav-link text-slate-700 dark:text-slate-300 hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors relative py-1 group">Projects
+                    <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber transition-all duration-300 group-hover:w-full rounded-full"></span>
+                </a>
+                <a href="#clients" class="nav-link text-slate-700 dark:text-slate-300 hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors relative py-1 group">Clients
+                    <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber transition-all duration-300 group-hover:w-full rounded-full"></span>
+                </a>
+                <a href="#career" class="nav-link text-slate-700 dark:text-slate-300 hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors relative py-1 group">Career
+                    <span class="nav-underline absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber transition-all duration-300 group-hover:w-full rounded-full"></span>
+                </a>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-brand-amber dark:hover:text-brand-amber-light hover:border-brand-amber/40 transition-all duration-300 focus:outline-none flex items-center justify-center" title="Toggle Light/Dark Mode">
+                    <i id="theme-icon" class="fas fa-moon text-base"></i>
+                </button>
+
+                <a href="#contact" class="btn-sheen bg-gradient-to-r from-brand-teal to-brand-deep dark:from-brand-teal-dark dark:to-brand-teal text-white px-6 py-2.5 rounded-xl font-semibold tracking-wider hover:shadow-[0_10px_28px_-6px_rgb(var(--brand-primary)/0.55)] hover:-translate-y-0.5 transition-all duration-300">
+                    Contact Us
+                </a>
+            </div>
+
+            <div class="lg:hidden flex items-center space-x-3">
+                <button id="theme-toggle-mobile" class="w-10 h-10 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300 focus:outline-none flex items-center justify-center text-base">
+                    <i id="theme-icon-mobile" class="fas fa-moon"></i>
+                </button>
+                <button class="w-10 h-10 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xl text-slate-800 dark:text-white focus:outline-none transition-colors flex items-center justify-center" id="menu-btn">
+                    <i class="fas fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden container mx-auto mt-2 rounded-2xl bg-white/95 dark:bg-brand-surface/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-2xl">
+            <div class="flex flex-col p-6 space-y-3">
+                <a href="#home" class="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-amber-light py-2 border-b border-slate-100 dark:border-white/5 transition-colors">Home</a>
+                <a href="#about" class="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-amber-light py-2 border-b border-slate-100 dark:border-white/5 transition-colors">About Us</a>
+                <a href="#services" class="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-amber-light py-2 border-b border-slate-100 dark:border-white/5 transition-colors">Services</a>
+                <a href="#projects" class="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-amber-light py-2 border-b border-slate-100 dark:border-white/5 transition-colors">Projects</a>
+                <a href="#clients" class="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-amber-light py-2 border-b border-slate-100 dark:border-white/5 transition-colors">Clients</a>
+                <a href="#career" class="font-semibold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-amber-light py-2 border-b border-slate-100 dark:border-white/5 transition-colors">Career</a>
+                <a href="#contact" class="btn-sheen bg-gradient-to-r from-brand-teal to-brand-deep text-white px-5 py-3 rounded-xl text-center font-semibold uppercase tracking-wider text-sm mt-2">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 overflow-hidden bg-brand-obsidian">
+        <!-- Background Video + Architectural Layers -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <video id="hero-video" class="absolute inset-0 h-full w-full object-cover opacity-50 dark:opacity-45 scale-105 will-change-transform"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4"
+                autoplay loop muted playsinline></video>
+            <!-- Cinematic Gradient Vignette -->
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-hero/95 via-[#070B12]/78 to-[#070B12]/45 z-0"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#070B12] via-transparent to-[#070B12]/40 z-0"></div>
+            <!-- Subtle Architectural Hairline Grid -->
+            <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 72px 72px;"></div>
+            <!-- Ambient Glowing Orbs -->
+            <div class="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-brand-teal/25 blur-[120px] animate-orb pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-[360px] h-[360px] rounded-full bg-brand-amber/15 blur-[120px] animate-orb-slow pointer-events-none"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl">
+                <div class="hero-stagger hero-delay-1 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 text-white/95 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-8 shadow-lg">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-amber-light opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-amber-light"></span>
+                    </span>
+                    <i class="fas fa-star text-brand-amber-light text-xs"></i> Leading Facility Management in Qatar
+                </div>
+
+                <h1 class="hero-stagger hero-delay-2 text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-extrabold text-white mb-7 leading-[1.06] tracking-[-0.02em]">
+                    Building Excellence <br>
+                    <span class="font-serif italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-teal-dark via-brand-amber-light to-white">In The Heart of Qatar</span>
+                </h1>
+
+                <p class="hero-stagger hero-delay-3 text-base sm:text-lg md:text-xl text-slate-300/90 mb-11 max-w-2xl font-light leading-relaxed border-l-2 border-brand-amber-light/60 pl-5">
+                    Strong Way Facility Management W.L.L provides reliable, innovative, and cost-effective solutions to residential, commercial, and industrial clients across Doha.
+                </p>
+
+                <div class="hero-stagger hero-delay-4 flex flex-wrap gap-4">
+                    <a href="#services" class="btn-sheen group bg-gradient-to-r from-brand-teal to-brand-teal-dark text-white px-8 py-4 rounded-xl font-semibold tracking-wide hover:shadow-[0_14px_36px_-6px_rgb(var(--brand-primary-dark)/0.55)] hover:-translate-y-1 transition-all duration-300 flex items-center">
+                        Our Services <i class="fas fa-arrow-right ml-3 transition-transform duration-300 group-hover:translate-x-1.5"></i>
+                    </a>
+                    <a href="#contact" class="group bg-white/[0.07] backdrop-blur-md border border-white/25 text-white px-8 py-4 rounded-xl font-semibold tracking-wide hover:bg-white hover:text-slate-950 hover:border-white hover:-translate-y-1 transition-all duration-300 flex items-center">
+                        Get a Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architectural Scroll Indicator -->
+        <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/75 hover:text-brand-amber-light transition-colors z-10 flex flex-col items-center gap-2.5 group">
+            <span class="text-[10px] uppercase tracking-[0.32em] font-semibold">Scroll</span>
+            <span class="w-[1px] h-10 bg-white/20 relative overflow-hidden rounded-full">
+                <span class="scroll-line-dot absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-transparent via-brand-amber-light to-brand-teal-dark"></span>
+            </span>
+            <i class="fas fa-chevron-down text-xs opacity-70 group-hover:translate-y-1 transition-transform"></i>
+        </a>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/97455265422" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-green-600 to-emerald-400 text-white flex items-center justify-center z-40 whatsapp-btn shadow-[0_12px_28px_rgba(34,197,94,0.45)] hover:scale-110 transition-transform duration-300">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- About Section -->
+    <section id="about" class="py-28 bg-white dark:bg-brand-surface bg-arch-grid relative overflow-hidden transition-colors duration-500">
+        <!-- Ambient Orbs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-teal-dark/10 rounded-full blur-[100px] animate-orb pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-brand-amber/10 rounded-full blur-[100px] animate-orb-slow pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 xl:gap-20 items-center">
+                <div class="reveal reveal-left">
+                    <div class="inline-flex items-center gap-3 mb-4">
+                        <span class="w-10 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber"></span>
+                        <h4 class="text-brand-amber dark:text-brand-amber-light font-bold tracking-[0.22em] uppercase text-xs">Discover Strong Way</h4>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-slate-900 dark:text-white tracking-tight leading-[1.12] transition-colors">
+                        Excellence in Every <span class="text-gradient">Detail</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-10 text-lg leading-relaxed transition-colors">
+                        We aim to be one of the leading and most trusted facility management companies in Qatar, delivering high-quality, reliable, and innovative solutions that enhance the efficiency, safety, and sustainability of every project.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="reveal spotlight-card flex items-start bg-brand-ivory/80 dark:bg-brand-obsidian/70 backdrop-blur-sm p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 80ms;">
+                            <div class="relative z-10 w-[3.25rem] h-[3.25rem] shrink-0 rounded-xl bg-brand-teal/10 dark:bg-brand-teal-dark/15 border border-brand-teal/20 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-xl mr-5 group-hover:bg-brand-teal group-hover:text-white transition-all duration-300">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="font-bold text-xl mb-1.5 text-slate-900 dark:text-white">Our Mission</h4>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">To provide professional, cost-effective, and reliable FM services that exceed expectations while maintaining highest quality standards.</p>
+                            </div>
+                        </div>
+
+                        <div class="reveal spotlight-card flex items-start bg-brand-ivory/80 dark:bg-brand-obsidian/70 backdrop-blur-sm p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 160ms;">
+                            <div class="relative z-10 w-[3.25rem] h-[3.25rem] shrink-0 rounded-xl bg-brand-amber/10 dark:bg-brand-amber-light/15 border border-brand-amber/25 flex items-center justify-center text-brand-amber dark:text-brand-amber-light text-xl mr-5 group-hover:bg-brand-amber group-hover:text-white transition-all duration-300">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="font-bold text-xl mb-1.5 text-slate-900 dark:text-white">Our Core Values</h4>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Integrity, Client-Focus, Innovation, and unparalleled craftsmanship in every endeavor we undertake.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architectural Staggered Bento Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 reveal reveal-right">
+                    <div class="space-y-5 sm:mt-10">
+                        <div class="bento-card spotlight-card bg-gradient-to-br from-brand-teal via-brand-teal to-brand-deep text-white p-8 rounded-3xl shadow-[0_20px_45px_-12px_rgb(var(--brand-primary)/0.45)] border border-white/15 text-center">
+                            <div class="relative z-10 w-16 h-16 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mx-auto mb-5 backdrop-blur-sm">
+                                <i class="fas fa-users-cog text-3xl text-white/95"></i>
+                            </div>
+                            <h4 class="relative z-10 font-bold text-lg mb-2 tracking-wide">Skilled Team</h4>
+                            <p class="relative z-10 text-white/85 text-sm leading-relaxed">Trained professionals across all sectors.</p>
+                        </div>
+
+                        <div class="bento-card spotlight-card bg-white dark:bg-brand-obsidian p-8 rounded-3xl shadow-[0_18px_40px_-15px_rgba(15,23,42,0.12)] border border-slate-200/80 dark:border-white/10 text-center">
+                            <div class="relative z-10 w-16 h-16 rounded-2xl bg-brand-amber/10 border border-brand-amber/20 flex items-center justify-center mx-auto mb-5">
+                                <i class="fas fa-hand-holding-dollar text-3xl text-brand-amber dark:text-brand-amber-light"></i>
+                            </div>
+                            <h4 class="relative z-10 font-bold text-lg mb-2 text-slate-900 dark:text-white tracking-wide">Cost-Effective</h4>
+                            <p class="relative z-10 text-slate-500 dark:text-slate-400 text-sm leading-relaxed">High quality at competitive rates.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="bento-card spotlight-card bg-white dark:bg-brand-obsidian p-8 rounded-3xl shadow-[0_18px_40px_-15px_rgba(15,23,42,0.12)] border border-slate-200/80 dark:border-white/10 text-center">
+                            <div class="relative z-10 w-16 h-16 rounded-2xl bg-brand-teal/10 dark:bg-brand-teal-dark/15 border border-brand-teal/20 flex items-center justify-center mx-auto mb-5">
+                                <i class="fas fa-cogs text-3xl text-brand-teal dark:text-brand-teal-dark"></i>
+                            </div>
+                            <h4 class="relative z-10 font-bold text-lg mb-2 text-slate-900 dark:text-white tracking-wide">All-in-One</h4>
+                            <p class="relative z-10 text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Comprehensive FM & maintenance solutions.</p>
+                        </div>
+
+                        <div class="bento-card spotlight-card bg-gradient-to-br from-brand-amber via-brand-amber to-brand-accent-deep text-white p-8 rounded-3xl shadow-[0_20px_45px_-12px_rgb(var(--brand-accent)/0.42)] border border-white/15 text-center">
+                            <div class="relative z-10 w-16 h-16 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mx-auto mb-5 backdrop-blur-sm">
+                                <i class="fas fa-shield-halved text-3xl text-white/95"></i>
+                            </div>
+                            <h4 class="relative z-10 font-bold text-lg mb-2 tracking-wide">Reliable</h4>
+                            <p class="relative z-10 text-white/85 text-sm leading-relaxed">Trustworthy services 24/7.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="py-24 bg-brand-obsidian text-white relative overflow-hidden">
+        <!-- Luxury Ambient Backdrops -->
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 40%, rgb(var(--brand-primary) / 0.25), transparent 60%);"></div>
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 64px 64px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-3 mb-3">
+                    <span class="w-8 h-[1px] bg-brand-amber-light"></span>
+                    <h4 class="text-brand-amber-light font-bold tracking-[0.26em] uppercase text-xs">The Visionary</h4>
+                    <span class="w-8 h-[1px] bg-brand-amber-light"></span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Our Leadership</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-teal-dark via-brand-amber-light to-brand-teal-dark mx-auto rounded-full"></div>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="leader-card relative group max-w-sm w-full reveal reveal-scale">
+                    <!-- Architectural Accent Corner Brackets -->
+                    <span class="absolute -top-3 -left-3 w-10 h-10 border-t-2 border-l-2 border-brand-amber-light/80 rounded-tl-xl transition-all duration-500 group-hover:-translate-x-1.5 group-hover:-translate-y-1.5 pointer-events-none"></span>
+                    <span class="absolute -bottom-3 -right-3 w-10 h-10 border-b-2 border-r-2 border-brand-teal-dark/90 rounded-br-xl transition-all duration-500 group-hover:translate-x-1.5 group-hover:translate-y-1.5 pointer-events-none"></span>
+
+                    <div class="leader-frame overflow-hidden rounded-2xl shadow-[0_30px_70px_-15px_rgba(0,0,0,0.8)] border border-white/10 relative bg-brand-surface">
+                        <img src="images/waseem.png" alt="S.L.M Waseem" class="w-full h-[430px] object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105" onerror="this.src='https://placehold.co/400x500/0B6E66/ffffff?text=S.L.M+Waseem'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-obsidian/90 via-transparent to-transparent"></div>
+
+                        <!-- Frosted Glass Detail Plate -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-brand-obsidian/70 backdrop-blur-xl border border-white/15 p-5 rounded-xl text-center transform transition-all duration-500 group-hover:-translate-y-1 group-hover:border-brand-amber-light/40">
+                            <h3 class="text-2xl font-bold text-white tracking-wide">S.L.M Waseem</h3>
+                            <div class="w-10 h-[2px] bg-gradient-to-r from-brand-teal-dark to-brand-amber-light mx-auto my-2 rounded-full"></div>
+                            <p class="text-brand-amber-light font-semibold uppercase tracking-[0.22em] text-xs">Managing Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-28 bg-brand-ivory dark:bg-brand-obsidian bg-arch-grid relative transition-colors duration-500">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-3 mb-3">
+                    <span class="w-8 h-[1px] bg-brand-amber"></span>
+                    <h4 class="text-brand-amber dark:text-brand-amber-light font-bold tracking-[0.24em] uppercase text-xs">What We Do</h4>
+                    <span class="w-8 h-[1px] bg-brand-amber"></span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight transition-colors">
+                    Our Premium <span class="text-gradient">Services</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-teal via-brand-amber to-brand-teal mx-auto rounded-full"></div>
+            </div>
+
+            <div class="services-grid grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="reveal spotlight-card service-card bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 50ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-teal-dark transition-colors">Civil Construction</h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Structural works including solid foundations, columns, beams, and premium flooring solutions.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal spotlight-card service-card bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 110ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-teal-dark transition-colors">MEP Solutions</h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Mechanical, Electrical, and Plumbing expertise for large-scale commercial and residential projects.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal spotlight-card service-card bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 170ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-teal-dark transition-colors">Fit-Out Works</h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Painting, custom tiling, false ceilings, elegant wall finishes, and exterior facades.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <a href="/it/" class="reveal spotlight-card service-card block bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 230ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-amber-light transition-colors flex items-center gap-1.5">
+                        IT Support & Tech <i class="fas fa-external-link-alt text-xs transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                    </h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Comprehensive IT infrastructure, networking, and system security support.</p>
+                </a>
+
+                <!-- Service 5 -->
+                <div class="reveal spotlight-card service-card bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 80ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-toolbox"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-teal-dark transition-colors">Facility Management</h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Hard and soft FM services ensuring your physical assets operate at absolute peak performance.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="reveal spotlight-card service-card bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 140ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-users-gear"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-teal-dark transition-colors">Manpower Supply</h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Highly skilled and semi-skilled workforce provisions for continuous construction and facility projects.</p>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="reveal spotlight-card service-card bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 200ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-fill-drip"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-teal-dark transition-colors">Epoxy Flooring Work</h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">High-quality, durable, and seamless epoxy coatings optimized for commercial and industrial floors.</p>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="reveal spotlight-card service-card bg-white/90 dark:bg-brand-surface/90 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/80 dark:border-white/10 group" style="transition-delay: 260ms;">
+                    <div class="service-top-bar"></div>
+                    <div class="relative z-10 w-14 h-14 rounded-2xl bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/15 dark:border-white/10 flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-2xl mb-6 service-icon-wrapper">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h4 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-teal dark:group-hover:text-brand-teal-dark transition-colors">Cleaning Services</h4>
+                    <p class="relative z-10 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Deep commercial, residential, and industrial cleaning executing modern hygiene techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-28 bg-white dark:bg-brand-surface relative transition-colors duration-500">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-3 mb-3">
+                        <span class="w-10 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber"></span>
+                        <h4 class="text-brand-amber dark:text-brand-amber-light font-bold tracking-[0.24em] uppercase text-xs">Portfolio</h4>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight transition-colors">
+                        Featured <span class="text-gradient">Projects</span>
+                    </h2>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <div class="w-24 h-1 bg-gradient-to-r from-brand-teal to-brand-amber rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- Project 1 -->
+                <div class="reveal relative overflow-hidden rounded-3xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.28)] border border-slate-200/70 dark:border-white/10 project-card group cursor-pointer" style="transition-delay: 80ms;">
+                    <img src="images/lu.jpg" class="w-full h-[480px] object-cover" alt="Lusail Commercial Center" onerror="this.src='https://placehold.co/600x800/0F1623/ffffff?text=Lusail+City'">
+                    <!-- Decorative Inset Border on Hover -->
+                    <div class="absolute inset-4 rounded-2xl border border-white/0 group-hover:border-white/25 transition-all duration-500 pointer-events-none z-10"></div>
+                    <div class="absolute inset-0 project-overlay flex flex-col justify-end p-8">
+                        <div class="relative z-20 transform transition-transform duration-500 group-hover:-translate-y-1">
+                            <span class="inline-block px-3.5 py-1.5 bg-brand-teal/90 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold rounded-full mb-3.5 tracking-[0.18em]">LUSAIL CITY</span>
+                            <h4 class="text-2xl font-extrabold text-white mb-2 tracking-tight">Commercial Complex A-4</h4>
+                            <div class="project-desc-wrap">
+                                <div class="project-desc-inner">
+                                    <p class="text-slate-300 text-sm pt-1 leading-relaxed">Complete facility management and structural maintenance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="reveal relative overflow-hidden rounded-3xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.28)] border border-slate-200/70 dark:border-white/10 project-card group cursor-pointer" style="transition-delay: 180ms;">
+                    <img src="images/pe.jpg" class="w-full h-[480px] object-cover" alt="The Pearl Qatar" onerror="this.src='https://placehold.co/600x800/0F1623/ffffff?text=The+Pearl+Qatar'">
+                    <div class="absolute inset-4 rounded-2xl border border-white/0 group-hover:border-white/25 transition-all duration-500 pointer-events-none z-10"></div>
+                    <div class="absolute inset-0 project-overlay flex flex-col justify-end p-8">
+                        <div class="relative z-20 transform transition-transform duration-500 group-hover:-translate-y-1">
+                            <span class="inline-block px-3.5 py-1.5 bg-brand-amber/90 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold rounded-full mb-3.5 tracking-[0.18em]">THE PEARL QATAR</span>
+                            <h4 class="text-2xl font-extrabold text-white mb-2 tracking-tight">Luxury Residential FM</h4>
+                            <div class="project-desc-wrap">
+                                <div class="project-desc-inner">
+                                    <p class="text-slate-300 text-sm pt-1 leading-relaxed">High-end soft and hard services for luxury apartments.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="reveal relative overflow-hidden rounded-3xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.28)] border border-slate-200/70 dark:border-white/10 project-card group cursor-pointer" style="transition-delay: 280ms;">
+                    <img src="images/we.jpg" class="w-full h-[480px] object-cover" alt="West Bay" onerror="this.src='https://placehold.co/600x800/0F1623/ffffff?text=West+Bay'">
+                    <div class="absolute inset-4 rounded-2xl border border-white/0 group-hover:border-white/25 transition-all duration-500 pointer-events-none z-10"></div>
+                    <div class="absolute inset-0 project-overlay flex flex-col justify-end p-8">
+                        <div class="relative z-20 transform transition-transform duration-500 group-hover:-translate-y-1">
+                            <span class="inline-block px-3.5 py-1.5 bg-brand-teal/90 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold rounded-full mb-3.5 tracking-[0.18em]">WEST BAY</span>
+                            <h4 class="text-2xl font-extrabold text-white mb-2 tracking-tight">Corporate Tower</h4>
+                            <div class="project-desc-wrap">
+                                <div class="project-desc-inner">
+                                    <p class="text-slate-300 text-sm pt-1 leading-relaxed">MEP and regular maintenance for corporate offices.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Clients Marquee Section -->
+    <section id="clients" class="py-20 bg-brand-obsidian text-white overflow-hidden border-y border-white/10 relative">
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, rgb(var(--brand-primary) / 0.18), transparent 65%);"></div>
+
+        <div class="container mx-auto px-6 mb-14 text-center relative z-10 reveal">
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                Leading Enterprises Trust in <span class="font-serif italic text-brand-amber-light">Qatar</span>
+            </h3>
+        </div>
+
+        <div class="marquee-container relative flex overflow-hidden">
+            <!-- Smooth Edge Fades -->
+            <div class="absolute top-0 left-0 w-20 md:w-52 h-full bg-gradient-to-r from-brand-obsidian to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-20 md:w-52 h-full bg-gradient-to-l from-brand-obsidian to-transparent z-10 pointer-events-none"></div>
+
+            <div class="marquee-track items-center">
+                <!-- Logos Set 1 -->
+                <div class="flex items-center gap-6 pr-6">
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/alali.jpg" alt="Al Ali Engineering" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Al+Ali+Engineering';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Al Ali Engineering Co.WLL</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/shelter.jpg" alt="Shelter Group" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Shelter+Group';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Shelter Group</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/lusail.jpg" alt="Lusail International" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Lusail+Intl';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Lusail international company</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/amj.jpg" alt="AMJ Interiors" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=AMJ+Interiors';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">AMJ Interiors Decoris Boutique</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/ttt.png" alt="Twin Towers Trading" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Twin+Towers';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Twin Towers Trading & General Contracting W.L.L</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/qbec.jpg" alt="QBEC" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=QBEC';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Qatar Building Engineering Company</span>
+                    </div>
+                </div>
+
+                <!-- Logos Set 2 (Exact duplicate for mathematically seamless looping) -->
+                <div class="flex items-center gap-6 pr-6" aria-hidden="true">
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/alali.jpg" alt="Al Ali Engineering" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Al+Ali+Engineering';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Al Ali Engineering Co.WLL</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/shelter.jpg" alt="Shelter Group" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Shelter+Group';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Shelter Group</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/lusail.jpg" alt="Lusail International" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Lusail+Intl';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Lusail international company</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/amj.jpg" alt="AMJ Interiors" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=AMJ+Interiors';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">AMJ Interiors Decoris Boutique</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/ttt.png" alt="Twin Towers Trading" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=Twin+Towers';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Twin Towers Trading & General Contracting W.L.L</span>
+                    </div>
+
+                    <div class="bg-white/[0.04] backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-between min-h-[168px] w-[270px] hover:bg-white/[0.09] hover:border-brand-amber-light/40 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-white/10">
+                        <div class="flex-1 flex items-center justify-center w-full bg-white/95 rounded-xl p-3">
+                            <img src="images/clients/qbec.jpg" alt="QBEC" class="max-h-14 max-w-[90%] object-contain grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.onerror=null; this.src='https://placehold.co/200x100/ffffff/0B6E66?text=QBEC';">
+                        </div>
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium text-center mt-4 pt-1 w-full leading-snug transition group-hover:text-white">Qatar Building Engineering Company</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Section -->
+    <section id="career" class="py-28 relative overflow-hidden bg-white dark:bg-brand-surface bg-arch-grid transition-colors duration-500">
+        <!-- Ambient Orbs -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+            <div class="absolute -top-36 -right-36 w-[420px] h-[420px] bg-brand-teal-dark/15 rounded-full blur-[110px] animate-orb"></div>
+            <div class="absolute -bottom-36 -left-36 w-[420px] h-[420px] bg-brand-amber/15 rounded-full blur-[110px] animate-orb-slow"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="max-w-3xl mx-auto reveal reveal-scale">
+                <div class="inline-flex items-center gap-3 mb-3">
+                    <span class="w-8 h-[1px] bg-brand-teal dark:bg-brand-teal-dark"></span>
+                    <h4 class="text-brand-teal dark:text-brand-teal-dark font-bold tracking-[0.24em] uppercase text-xs">Build Your Future</h4>
+                    <span class="w-8 h-[1px] bg-brand-teal dark:bg-brand-teal-dark"></span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-slate-900 dark:text-white tracking-tight transition-colors">
+                    Join The <span class="text-gradient">Strong Way</span> Family
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-11 leading-relaxed transition-colors">
+                    We are always searching for passionate and skilled professionals to join our expanding team in Qatar.
+                </p>
+
+                <div class="spotlight-card bg-white/95 dark:bg-brand-obsidian/90 backdrop-blur-xl p-10 md:p-14 rounded-3xl shadow-[0_28px_70px_-20px_rgba(15,23,42,0.16)] dark:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.65)] border border-slate-200/80 dark:border-white/10 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-teal via-brand-amber to-brand-teal"></div>
+
+                    <div class="relative z-10 w-20 h-20 bg-gradient-to-br from-brand-teal/15 to-brand-amber/15 border border-brand-teal/20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
+                        <i class="fas fa-briefcase text-3xl text-brand-teal dark:text-brand-teal-dark"></i>
+                    </div>
+
+                    <h3 class="relative z-10 text-2xl font-extrabold mb-5 text-slate-900 dark:text-white tracking-tight">Current Openings</h3>
+                    <div class="relative z-10 flex flex-wrap justify-center gap-2.5 mb-10">
+                        <span class="px-4 py-2 bg-brand-ivory dark:bg-brand-surface border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl hover:border-brand-teal hover:text-brand-teal dark:hover:text-brand-amber-light hover:-translate-y-0.5 transition-all duration-300 cursor-default">Civil Engineers</span>
+                        <span class="px-4 py-2 bg-brand-ivory dark:bg-brand-surface border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl hover:border-brand-teal hover:text-brand-teal dark:hover:text-brand-amber-light hover:-translate-y-0.5 transition-all duration-300 cursor-default">Masons</span>
+                        <span class="px-4 py-2 bg-brand-ivory dark:bg-brand-surface border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl hover:border-brand-teal hover:text-brand-teal dark:hover:text-brand-amber-light hover:-translate-y-0.5 transition-all duration-300 cursor-default">Ceiling Fixers</span>
+                        <span class="px-4 py-2 bg-brand-ivory dark:bg-brand-surface border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl hover:border-brand-teal hover:text-brand-teal dark:hover:text-brand-amber-light hover:-translate-y-0.5 transition-all duration-300 cursor-default">Steel Workers</span>
+                        <span class="px-4 py-2 bg-brand-ivory dark:bg-brand-surface border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl hover:border-brand-teal hover:text-brand-teal dark:hover:text-brand-amber-light hover:-translate-y-0.5 transition-all duration-300 cursor-default">Carpenters</span>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="mailto:info@strongwayqatar.com" class="btn-sheen bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-8 py-4 rounded-xl font-semibold hover:bg-brand-teal dark:hover:bg-brand-teal-dark dark:hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-lg flex items-center justify-center">
+                            <i class="fas fa-envelope mr-2.5"></i> Email CV
+                        </a>
+                        <a href="https://wa.me/97455265422" target="_blank" rel="noopener noreferrer" class="btn-sheen bg-gradient-to-r from-green-600 to-emerald-500 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-[0_12px_30px_-6px_rgba(34,197,94,0.5)] hover:-translate-y-0.5 transition-all duration-300 shadow-lg flex items-center justify-center">
+                            <i class="fab fa-whatsapp mr-2.5 text-xl"></i> WhatsApp CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-28 bg-brand-ivory dark:bg-brand-obsidian border-t border-slate-200/80 dark:border-white/10 relative transition-colors duration-500">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal reveal-left">
+                    <div class="inline-flex items-center gap-3 mb-3">
+                        <span class="w-10 h-[2px] bg-gradient-to-r from-brand-teal to-brand-amber"></span>
+                        <h4 class="text-brand-teal dark:text-brand-teal-dark font-bold tracking-[0.24em] uppercase text-xs">Connect With Us</h4>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-slate-900 dark:text-white tracking-tight transition-colors">
+                        Get In <span class="text-gradient">Touch</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-10 text-lg leading-relaxed transition-colors">Ready to discuss your facility management needs? Contact us today for a consultation or quote.</p>
+
+                    <div class="space-y-5">
+                        <div class="spotlight-card flex items-center bg-white/90 dark:bg-brand-surface/90 p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 group">
+                            <div class="relative z-10 w-14 h-14 bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/20 dark:border-white/10 rounded-xl flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-xl group-hover:bg-brand-teal group-hover:border-brand-teal group-hover:text-white group-hover:scale-105 transition-all duration-300 shrink-0">
+                                <i class="fas fa-phone-volume"></i>
+                            </div>
+                            <div class="relative z-10 ml-5">
+                                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.18em] mb-1">Call Us 24/7</p>
+                                <a href="tel:+97455265422" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors">+974 5526 5422</a>
+                            </div>
+                        </div>
+
+                        <div class="spotlight-card flex items-center bg-white/90 dark:bg-brand-surface/90 p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 group">
+                            <div class="relative z-10 w-14 h-14 bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/20 dark:border-white/10 rounded-xl flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-xl group-hover:bg-brand-teal group-hover:border-brand-teal group-hover:text-white group-hover:scale-105 transition-all duration-300 shrink-0">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            <div class="relative z-10 ml-5">
+                                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.18em] mb-1">Email Address</p>
+                                <a href="mailto:info@strongwayqatar.com" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors break-all">info@strongwayqatar.com</a>
+                            </div>
+                        </div>
+
+                        <div class="spotlight-card flex items-center bg-white/90 dark:bg-brand-surface/90 p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 group">
+                            <div class="relative z-10 w-14 h-14 bg-brand-teal/10 dark:bg-white/5 border border-brand-teal/20 dark:border-white/10 rounded-xl flex items-center justify-center text-brand-teal dark:text-brand-teal-dark text-xl group-hover:bg-brand-teal group-hover:border-brand-teal group-hover:text-white group-hover:scale-105 transition-all duration-300 shrink-0">
+                                <i class="fas fa-map-location-dot"></i>
+                            </div>
+                            <div class="relative z-10 ml-5">
+                                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.18em] mb-1">Corporate Office</p>
+                                <a href="https://maps.app.goo.gl/SnBCL76TPpUR7gR46" target="_blank" rel="noopener noreferrer" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white hover:text-brand-teal dark:hover:text-brand-amber-light transition-colors block leading-snug">
+                                    Building No. 69, Street 220, <br>Zone 26, Al-Sadd, Doha, Qatar.
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architectural Framed Map -->
+                <div class="reveal reveal-right relative">
+                    <div class="absolute -inset-2 bg-gradient-to-tr from-brand-teal/40 via-brand-amber/30 to-brand-teal/40 rounded-[2rem] blur-2xl opacity-45 dark:opacity-55 pointer-events-none"></div>
+                    <div class="bg-white dark:bg-brand-surface p-3 rounded-3xl shadow-[0_25px_60px_-15px_rgba(15,23,42,0.22)] relative z-10 overflow-hidden transition-colors border border-slate-200/80 dark:border-white/10">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115424.36423984605!2d51.44299554347713!3d25.284145941193306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45c534ffdce87f%3A0x44d9319f78cfd4b1!2sDoha%2C%20Qatar!5e0!3m2!1sen!2sus!4v1690000000000!5m2!1sen!2sus" width="100%" height="460" style="border:0; border-radius: 1.25rem;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#05080F] text-slate-300 pt-20 pb-10 relative mt-auto overflow-hidden">
+        <!-- Top Architectural Gradient Line -->
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-teal-dark to-transparent"></div>
+        <div class="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[540px] h-[220px] bg-brand-teal/15 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-12 gap-10 mb-14">
+                <div class="md:col-span-5 pr-4">
+                    <div class="flex items-center space-x-3.5 mb-6">
+                        <img src="images/logo.png" alt="Logo" class="h-12 brightness-0 invert" onerror="this.src='https://placehold.co/100x100/ffffff/05080F?text=Logo'">
+                        <div class="flex flex-col">
+                            <span class="font-extrabold text-xl text-white tracking-[0.08em]">STRONG WAY</span>
+                            <span class="text-[11px] font-bold text-brand-teal-dark tracking-[0.22em]">FACILITY MANAGEMENT</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-7 max-w-sm">
+                        Delivering premier facility management, construction, and IT solutions across Qatar. Building a future of excellence, together.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="https://www.facebook.com/share/1XkoGHYD2p/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-teal hover:border-brand-teal hover:text-white hover:-translate-y-1 transition-all duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/company/strong-way-facility-management-w-l-l" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-teal hover:border-brand-teal hover:text-white hover:-translate-y-1 transition-all duration-300"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/strongwayfacilitymanagement" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-amber hover:border-brand-amber hover:text-white hover:-translate-y-1 transition-all duration-300"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold text-base uppercase tracking-[0.14em] mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#about" class="inline-flex items-center hover:text-brand-amber-light hover:translate-x-1 transition-all duration-300"><i class="fas fa-chevron-right text-[10px] mr-2.5 text-brand-teal-dark"></i> About Us</a></li>
+                        <li><a href="#services" class="inline-flex items-center hover:text-brand-amber-light hover:translate-x-1 transition-all duration-300"><i class="fas fa-chevron-right text-[10px] mr-2.5 text-brand-teal-dark"></i> Our Services</a></li>
+                        <li><a href="#projects" class="inline-flex items-center hover:text-brand-amber-light hover:translate-x-1 transition-all duration-300"><i class="fas fa-chevron-right text-[10px] mr-2.5 text-brand-teal-dark"></i> Portfolio</a></li>
+                        <li><a href="#career" class="inline-flex items-center hover:text-brand-amber-light hover:translate-x-1 transition-all duration-300"><i class="fas fa-chevron-right text-[10px] mr-2.5 text-brand-teal-dark"></i> Careers</a></li>
+                        <li><a href="#contact" class="inline-flex items-center hover:text-brand-amber-light hover:translate-x-1 transition-all duration-300"><i class="fas fa-chevron-right text-[10px] mr-2.5 text-brand-teal-dark"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold text-base uppercase tracking-[0.14em] mb-6">Working Hours</h4>
+                    <div class="bg-white/[0.04] backdrop-blur-sm p-5 rounded-2xl text-sm border border-white/10">
+                        <div class="flex justify-between mb-3.5 border-b border-white/10 pb-3">
+                            <span class="text-slate-400">Saturday - Thursday</span>
+                            <span class="text-white font-semibold">8:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Friday</span>
+                            <span class="text-brand-amber-light font-semibold">Closed / On Call</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; 2026 Strong Way Facility Management W.L.L. All Rights Reserved.</p>
+                <p class="mt-2 md:mt-0">Designed in Doha, Qatar</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Theme Toggle Logic (Preserved)
+        const htmlRoot = document.documentElement;
+        const themeToggleBtns = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
+        const themeIcons = [document.getElementById('theme-icon'), document.getElementById('theme-icon-mobile')];
+
+        function updateThemeIcons(animate = false) {
+            const isDark = htmlRoot.classList.contains('dark');
+            themeIcons.forEach(icon => {
+                if (icon) {
+                    if (isDark) {
+                        icon.classList.remove('fa-moon', 'text-slate-600');
+                        icon.classList.add('fa-sun', 'text-amber-400');
+                    } else {
+                        icon.classList.remove('fa-sun', 'text-amber-400');
+                        icon.classList.add('fa-moon', 'text-slate-600');
+                    }
+                    if (animate) {
+                        icon.classList.remove('theme-spin');
+                        void icon.offsetWidth;
+                        icon.classList.add('theme-spin');
+                    }
+                }
+            });
+        }
+
+        updateThemeIcons();
+
+        themeToggleBtns.forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    htmlRoot.classList.toggle('dark');
+                    const isDark = htmlRoot.classList.contains('dark');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    updateThemeIcons(true);
+                });
+            }
+        });
+
+        // 2. Scroll Progress, Floating Navbar & Hero Subtle Parallax
+        const navbar = document.getElementById('navbar');
+        const scrollProgress = document.getElementById('scroll-progress');
+        const heroVideo = document.getElementById('hero-video');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        let ticking = false;
+        function onScroll() {
+            const scrollY = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+
+            if (scrollProgress) {
+                scrollProgress.style.width = `${progress}%`;
+            }
+
+            if (navbar) {
+                if (scrollY > 40) {
+                    navbar.classList.add('nav-scrolled', 'pt-2.5');
+                    navbar.classList.remove('pt-4');
+                } else {
+                    navbar.classList.remove('nav-scrolled', 'pt-2.5');
+                    navbar.classList.add('pt-4');
+                }
+            }
+
+            // Subtle Hero Video Parallax
+            if (heroVideo && scrollY < window.innerHeight) {
+                heroVideo.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0) scale(1.06)`;
+            }
+
+            // Active Section Scrollspy
+            let currentId = 'home';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 160;
+                if (scrollY >= top) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === `#${currentId}`) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(onScroll);
+                ticking = true;
+            }
+        }, { passive: true });
+        onScroll();
+
+        // 3. Smooth Scroll Reveal Engine (IntersectionObserver)
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        el.classList.add('is-visible');
+                        // Clear stagger delay after entrance so hover interactions feel instant
+                        setTimeout(() => {
+                            el.style.transitionDelay = '0ms';
+                        }, 950);
+                        observer.unobserve(el);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+            revealEls.forEach(el => revealObserver.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('is-visible'));
+        }
+
+        // 4. Interactive Cursor Spotlight on Cards
+        const spotlightCards = document.querySelectorAll('.spotlight-card');
+        spotlightCards.forEach(card => {
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // 5. Mobile Menu Smooth Drawer Toggle (Preserved behavior)
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('is-open');
+                const icon = menuBtn.querySelector('i');
+                if (!isOpen) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars-staggered');
+                } else {
+                    icon.classList.remove('fa-bars-staggered');
+                    icon.classList.add('fa-xmark');
+                }
+            });
+        }
+
+        // 6. Smooth Scrolling & Close mobile menu on click (Preserved)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+
+                if (mobileMenu && mobileMenu.classList.contains('is-open')) {
+                    mobileMenu.classList.remove('is-open');
+                    const icon = menuBtn.querySelector('i');
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars-staggered');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

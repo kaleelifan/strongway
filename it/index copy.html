@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strong Way IT Solutions | Enterprise Tech & Facility Management</title>
+  <meta name="description" content="Enterprise-grade IT infrastructure, VoIP telephony, biometric security, server administration, and smart facility management in Doha, Qatar.">
+  <link rel="icon" type="image/png" href="https://strongwayqatar.com/images/logo.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#02050b',
+              900: '#060c18',
+              850: '#0a1224',
+              800: '#0f172a',
+              700: '#1e293b',
+            },
+            brand: {
+              cyan: '#06b6d4',
+              sky: '#38bdf8',
+              blue: '#2563eb',
+              emerald: '#10b981',
+            }
+          },
+          animation: {
+            'float-slow': 'float 7s ease-in-out infinite',
+            'float-delayed': 'float 7s ease-in-out 3.5s infinite',
+            'spin-slow': 'spin 28s linear infinite',
+            'spin-reverse': 'spinReverse 20s linear infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'marquee': 'marquee 34s linear infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.9', transform: 'scale(1.06)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Instant Auto Dark/Light Theme (Prevents FOUC) -->
+  <script>
+    (function () {
+      const hour = new Date().getHours();
+      const isNight = hour < 6 || hour >= 18;
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'dark' || (!storedTheme && isNight)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <!-- Icons & Premium Typography -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --spot-color: rgba(2, 132, 199, 0.14);
+      --spot-border: rgba(6, 182, 212, 0.45);
+    }
+    .dark {
+      --spot-color: rgba(6, 182, 212, 0.16);
+      --spot-border: rgba(56, 189, 248, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Preloader */
+    #preloader {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s ease;
+    }
+    #preloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Top Scroll Telemetry Bar */
+    #scroll-progress {
+      background: linear-gradient(90deg, #0284c7, #06b6d4, #38bdf8, #10b981);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.7);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Architectural Background Grid + Mesh */
+    .arch-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, black 35%, transparent 100%);
+    }
+    .dark .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    }
+
+    /* Subtle Film Grain Overlay */
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* Gradient Text */
+    .text-gradient-pro {
+      background: linear-gradient(135deg, #0369a1 0%, #06b6d4 50%, #2563eb 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    .dark .text-gradient-pro {
+      background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 45%, #60a5fa 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    /* Floating Glass Navbar */
+    .nav-shell {
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-scrolled {
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
+
+    /* Nav Active Underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 999px;
+    }
+    .nav-link:hover::after,
+    .nav-link.active-link::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .nav-link.active-link {
+      color: #0284c7;
+    }
+    .dark .nav-link.active-link {
+      color: #38bdf8;
+    }
+
+    /* Linear/Stripe-Grade Mouse Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+      will-change: transform;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        var(--spot-color),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        var(--spot-border),
+        transparent 55%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Sheen Button */
+    .btn-primary-pro {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary-pro::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary-pro:hover::before {
+      left: 140%;
+    }
+    .btn-primary-pro:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px rgba(6, 182, 212, 0.45);
+    }
+
+    /* Advanced Orbital Radar HUD */
+    .hud-radar {
+      position: relative;
+      width: 420px;
+      height: 420px;
+    }
+    .hud-sweep {
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 275deg,
+        rgba(6, 182, 212, 0.05) 310deg,
+        rgba(6, 182, 212, 0.32) 356deg,
+        rgba(56, 189, 248, 0.8) 360deg
+      );
+      animation: spin 5.5s linear infinite;
+      mask-image: radial-gradient(circle, transparent 18%, black 19%);
+      -webkit-mask-image: radial-gradient(circle, transparent 18%, black 19%);
+    }
+
+    /* Marquee Mask */
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Smooth Staggered Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Modal Animation */
+    #serviceModal {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #serviceModal.modal-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #serviceModal .modal-panel {
+      transform: scale(0.94) translateY(16px);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #serviceModal.modal-open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Custom Form Inputs */
+    .pro-input {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .pro-input:focus {
+      outline: none;
+      border-color: #06b6d4;
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.14);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    .dark ::-webkit-scrollbar-track { background: #02050b; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+    .dark ::-webkit-scrollbar-thumb { background: #1e293b; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-obsidian-950 dark:text-slate-200 antialiased selection:bg-cyan-500/25 selection:text-cyan-900 dark:selection:text-cyan-200">
+
+  <!-- Ultra-Fast Telemetry Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-white dark:bg-obsidian-950 flex flex-col items-center justify-center">
+    <div class="relative flex flex-col items-center">
+      <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-cyan-500/30 flex items-center justify-center mb-5 shadow-xl shadow-cyan-500/10">
+        <img src="https://strongwayqatar.com/images/logo.png" alt="Strong Way" class="h-9 w-auto dark:brightness-125">
+      </div>
+      <div class="w-48 h-1 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="preloader-bar" class="h-full bg-gradient-to-r from-cyan-500 via-sky-400 to-blue-600 w-0 transition-all duration-500 ease-out rounded-full"></div>
+      </div>
+      <p class="mt-3 font-mono text-[11px] tracking-[0.22em] text-slate-500 dark:text-cyan-400/80 uppercase">Initializing Strong Way Systems</p>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Line -->
+  <div class="fixed top-0 left-0 right-0 h-[2.5px] z-[70] pointer-events-none bg-transparent">
+    <div id="scroll-progress" class="h-full w-full"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-24 right-6 z-[80] translate-x-[130%] transition-transform duration-300 ease-out bg-slate-900 dark:bg-obsidian-800 text-white border border-cyan-500/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-mono text-xs">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-4 sm:px-6 lg:px-8">
+    <div id="nav-inner" class="nav-shell max-w-7xl mx-auto rounded-2xl border border-transparent px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="relative flex items-center justify-center p-1.5 rounded-xl bg-white/80 dark:bg-obsidian-900/80 border border-slate-200/80 dark:border-white/10 shadow-sm group-hover:border-cyan-500/50 transition-colors">
+          <img src="https://strongwayqatar.com/images/logo.png" alt="Strong Way Logo" class="h-9 sm:h-10 w-auto dark:brightness-125 transition-transform duration-300 group-hover:scale-105">
+        </div>
+        <div class="hidden sm:flex flex-col border-l border-slate-300/80 dark:border-slate-700/80 pl-3.5">
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none">STRONG WAY</span>
+          <span class="font-mono text-[10px] tracking-[0.22em] text-cyan-600 dark:text-cyan-400 mt-1 font-semibold">IT.DIVISION // QATAR</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[13px] font-mono font-medium">
+        <a href="#home" class="nav-link active-link text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors tracking-wider">01.HOME</a>
+        <a href="#services" class="nav-link text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors tracking-wider">02.SERVICES</a>
+        <a href="#vision" class="nav-link text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors tracking-wider">03.VISION</a>
+        <a href="https://strongwayqatar.com/#about" target="_blank" rel="noopener" class="nav-link text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors tracking-wider inline-flex items-center gap-1.5">
+          04.ABOUT <i class="fas fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
+        </a>
+        <a href="#contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors tracking-wider">05.CONTACT</a>
+      </nav>
+
+      <!-- Desktop Right Controls -->
+      <div class="hidden md:flex items-center gap-3">
+        <button id="themeToggle" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-obsidian-900/70 text-slate-600 dark:text-cyan-400 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-300 flex items-center justify-center transition-all duration-300 hover:rotate-12" aria-label="Toggle Color Theme" title="Switch Theme">
+          <i class="fas fa-moon dark:hidden text-sm"></i>
+          <i class="fas fa-sun hidden dark:inline text-sm"></i>
+        </button>
+
+        <a href="tools/index.html" class="btn-primary-pro inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-blue-600 text-white dark:text-obsidian-950 font-mono text-xs font-bold tracking-wider shadow-lg shadow-slate-900/10 dark:shadow-cyan-500/20">
+          <i class="fas fa-terminal text-[11px]"></i>
+          <span>TOOLS</span>
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="md:hidden flex items-center gap-2.5">
+        <button id="themeToggleMobile" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-obsidian-900/80 text-slate-600 dark:text-cyan-400 flex items-center justify-center" aria-label="Toggle Theme">
+          <i class="fas fa-moon dark:hidden"></i>
+          <i class="fas fa-sun hidden dark:inline"></i>
+        </button>
+        <button id="menuToggle" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-obsidian-900/80 text-slate-800 dark:text-cyan-400 flex items-center justify-center text-lg" aria-label="Open Navigation">
+          <i class="fas fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Drawer -->
+  <div id="mobileMenu" class="fixed inset-0 z-[60] bg-white/95 dark:bg-obsidian-950/95 backdrop-blur-2xl translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between p-8">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="https://strongwayqatar.com/images/logo.png" alt="Strong Way" class="h-9 w-auto dark:brightness-125">
+        <span class="font-display font-bold text-slate-900 dark:text-white tracking-tight">STRONG WAY</span>
+      </div>
+      <button id="menuClose" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-cyan-500 flex items-center justify-center text-xl" aria-label="Close Navigation">
+        <i class="fas fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-6 font-display text-2xl font-bold my-auto">
+      <a href="#home" class="mobile-link flex items-center gap-4 text-slate-800 dark:text-slate-100 hover:text-cyan-500 transition-colors">
+        <span class="font-mono text-sm text-cyan-600 dark:text-cyan-400">01.</span> Home
+      </a>
+      <a href="#services" class="mobile-link flex items-center gap-4 text-slate-800 dark:text-slate-100 hover:text-cyan-500 transition-colors">
+        <span class="font-mono text-sm text-cyan-600 dark:text-cyan-400">02.</span> Services & Solutions
+      </a>
+      <a href="#vision" class="mobile-link flex items-center gap-4 text-slate-800 dark:text-slate-100 hover:text-cyan-500 transition-colors">
+        <span class="font-mono text-sm text-cyan-600 dark:text-cyan-400">03.</span> Vision & Mission
+      </a>
+      <a href="https://strongwayqatar.com/#about" target="_blank" rel="noopener" class="mobile-link flex items-center gap-4 text-slate-800 dark:text-slate-100 hover:text-cyan-500 transition-colors">
+        <span class="font-mono text-sm text-cyan-600 dark:text-cyan-400">04.</span> About Strong Way
+      </a>
+      <a href="#contact" class="mobile-link flex items-center gap-4 text-slate-800 dark:text-slate-100 hover:text-cyan-500 transition-colors">
+        <span class="font-mono text-sm text-cyan-600 dark:text-cyan-400">05.</span> Contact Uplink
+      </a>
+    </nav>
+
+    <div class="space-y-4 pt-6 border-t border-slate-200 dark:border-white/10">
+      <a href="tools/index.html" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-mono text-sm font-bold tracking-widest flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-500/20">
+        <i class="fas fa-terminal"></i> LAUNCH SYSTEM TOOLS
+      </a>
+      <p class="text-center font-mono text-xs text-slate-500">DOHA, QATAR &bull; +974 7751 9840</p>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+    <!-- Interactive Network Particle Canvas -->
+    <canvas id="networkCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-75 dark:opacity-90"></canvas>
+    <!-- Architectural Grid & Ambient Aurora -->
+    <div class="arch-grid absolute inset-0 pointer-events-none z-0"></div>
+    <div class="noise-overlay absolute inset-0 pointer-events-none z-0"></div>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-cyan-400/20 dark:bg-cyan-500/15 blur-[120px] pointer-events-none animate-pulse-glow"></div>
+    <div class="absolute bottom-0 right-0 w-[620px] h-[620px] rounded-full bg-blue-500/15 dark:bg-blue-600/15 blur-[140px] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Hero Narrative -->
+        <div class="lg:col-span-7 reveal">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/90 dark:bg-obsidian-900/90 border border-slate-200/90 dark:border-cyan-500/25 shadow-sm backdrop-blur-md mb-8">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-slate-700 dark:text-cyan-300">
+              NOC STATUS: OPERATIONAL &bull; DOHA, QATAR
+            </span>
+          </div>
+
+          <!-- Display Headline -->
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.06] mb-6">
+            Enterprise Grade <br>
+            <span class="inline-block min-h-[1.15em]">
+              <span class="text-gradient-pro" id="typedText">IT SYSTEMS</span><span class="inline-block w-[3px] h-[0.85em] bg-cyan-500 ml-1 align-middle animate-pulse"></span>
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mb-10 font-normal">
+            Mission-critical IT infrastructure, intelligent security architecture, and enterprise facility management engineered for high-reliability organizations across Qatar.
+          </p>
+
+          <!-- Primary CTA Group -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#services" class="btn-primary-pro inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-500 dark:to-blue-500 text-white dark:text-obsidian-950 font-mono text-xs sm:text-sm font-bold tracking-wider shadow-xl shadow-cyan-600/20">
+              <span>EXPLORE CAPABILITIES</span>
+              <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <a href="#contact" class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-white/85 dark:bg-obsidian-900/80 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 font-mono text-xs sm:text-sm font-bold tracking-wider backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 shadow-sm">
+              <i class="fas fa-satellite-dish text-cyan-600 dark:text-cyan-400 group-hover:rotate-12 transition-transform"></i>
+              <span>REQUEST CONSULTATION</span>
+            </a>
+          </div>
+
+          <!-- Enterprise KPI Telemetry Bar -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-14 pt-8 border-t border-slate-200/90 dark:border-white/10 max-w-xl">
+            <div class="group">
+              <div class="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight flex items-baseline">
+                <span data-count="99.9" data-decimals="1">0</span><span class="text-cyan-600 dark:text-cyan-400 text-xl sm:text-2xl ml-0.5">%</span>
+              </div>
+              <p class="font-mono text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 tracking-widest mt-1 uppercase">SLA Uptime</p>
+            </div>
+            <div class="group">
+              <div class="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight flex items-baseline">
+                <span data-count="50">0</span><span class="text-cyan-600 dark:text-cyan-400 text-xl sm:text-2xl ml-0.5">+</span>
+              </div>
+              <p class="font-mono text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 tracking-widest mt-1 uppercase">Deployments</p>
+            </div>
+            <div class="group">
+              <div class="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight flex items-baseline">
+                <span data-count="24">0</span><span class="text-cyan-600 dark:text-cyan-400 text-xl sm:text-2xl">/7</span>
+              </div>
+              <p class="font-mono text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 tracking-widest mt-1 uppercase">Active NOC</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual: Live Enterprise Command Core HUD -->
+        <div class="lg:col-span-5 hidden lg:flex flex-col items-center justify-center relative reveal" style="transition-delay: 0.18s">
+          <div class="hud-radar flex items-center justify-center">
+            <!-- Outer Dashed Orbit Ring -->
+            <div class="absolute inset-0 rounded-full border border-dashed border-cyan-500/25 dark:border-cyan-400/20 animate-spin-slow"></div>
+            <!-- Secondary Ring -->
+            <div class="absolute inset-6 rounded-full border border-slate-300/70 dark:border-white/10 bg-white/30 dark:bg-obsidian-900/35 backdrop-blur-sm shadow-2xl shadow-cyan-500/10"></div>
+            <!-- Crosshairs -->
+            <div class="absolute inset-6 rounded-full pointer-events-none" style="background: linear-gradient(90deg, transparent 49.7%, rgba(6,182,212,0.16) 49.7%, rgba(6,182,212,0.16) 50.3%, transparent 50.3%), linear-gradient(0deg, transparent 49.7%, rgba(6,182,212,0.16) 49.7%, rgba(6,182,212,0.16) 50.3%, transparent 50.3%);"></div>
+            <!-- Inner Ring -->
+            <div class="absolute inset-[92px] rounded-full border border-cyan-500/25 dark:border-cyan-400/25 animate-spin-reverse">
+              <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-500 shadow-[0_0_12px_#06b6d4]"></span>
+            </div>
+            <!-- Radar Sweep Beam -->
+            <div class="hud-sweep"></div>
+
+            <!-- Central Server Core -->
+            <div class="relative z-20 w-28 h-28 rounded-full bg-white dark:bg-obsidian-900 border-2 border-cyan-500/40 flex flex-col items-center justify-center shadow-[0_0_50px_rgba(6,182,212,0.22)]">
+              <div class="absolute inset-1.5 rounded-full border border-cyan-500/20 animate-ping opacity-20"></div>
+              <i class="fas fa-server text-3xl text-cyan-600 dark:text-cyan-400 mb-1"></i>
+              <span class="font-mono text-[9px] tracking-[0.2em] font-bold text-slate-600 dark:text-cyan-300">CORE.01</span>
+            </div>
+
+            <!-- Pulsing Network Nodes -->
+            <div class="absolute top-[74px] right-[84px] z-20 flex items-center justify-center">
+              <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_12px_#10b981]"></span>
+              <span class="absolute w-6 h-6 rounded-full border border-emerald-500/40 animate-ping"></span>
+            </div>
+            <div class="absolute bottom-[90px] left-[76px] z-20 flex items-center justify-center">
+              <span class="w-3 h-3 rounded-full bg-cyan-500 shadow-[0_0_12px_#06b6d4]"></span>
+            </div>
+            <div class="absolute top-1/2 left-[34px] z-20 w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_#3b82f6]"></div>
+
+            <!-- Floating Glass Telemetry Card 1 (Top Right) -->
+            <div class="absolute -top-2 -right-8 z-30 animate-float-slow bg-white/90 dark:bg-obsidian-900/90 backdrop-blur-xl border border-slate-200 dark:border-cyan-500/30 rounded-xl px-4 py-3 shadow-xl">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-xs">
+                  <i class="fas fa-shield-halved"></i>
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">FIREWALL.GRID</div>
+                  <div class="font-mono text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    ACTIVE <span class="text-emerald-500 text-[10px]">AES-256</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Glass Telemetry Card 2 (Bottom Left) -->
+            <div class="absolute bottom-4 -left-12 z-30 animate-float-delayed bg-white/90 dark:bg-obsidian-900/90 backdrop-blur-xl border border-slate-200 dark:border-cyan-500/30 rounded-xl px-4 py-3 shadow-xl">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xs">
+                  <i class="fas fa-bolt"></i>
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">FIBER.BACKBONE</div>
+                  <div class="font-mono text-xs font-bold text-slate-900 dark:text-white">
+                    10 Gbps <span class="text-cyan-600 dark:text-cyan-400 text-[10px]">1.2ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Mini Console Ticker -->
+          <div class="mt-6 w-full max-w-sm rounded-xl bg-slate-900/95 dark:bg-obsidian-900/90 border border-slate-800 dark:border-white/10 px-4 py-3 shadow-2xl font-mono text-[11px] text-slate-300">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pb-2 mb-2 border-b border-white/10">
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> LIVE TELEMETRY</span>
+              <span>DOHA-DC-01</span>
+            </div>
+            <div id="liveLog" class="text-cyan-400 truncate transition-opacity duration-300">
+              [OK] Enterprise VoIP SIP Trunk synchronized
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE CAPABILITIES MARQUEE -->
+  <div class="relative border-y border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-obsidian-900/50 backdrop-blur-md py-5 overflow-hidden">
+    <div class="marquee-mask">
+      <div class="marquee-track flex w-max gap-12 animate-marquee items-center font-mono text-xs sm:text-sm font-semibold tracking-widest text-slate-500 dark:text-slate-400 uppercase">
+        <!-- Set 1 -->
+        <span class="flex items-center gap-3"><i class="fas fa-server text-cyan-500"></i> LINUX &amp; WINDOWS SERVERS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-phone-volume text-cyan-500"></i> ENTERPRISE VOIP &amp; PBX</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-fingerprint text-cyan-500"></i> AI BIOMETRIC ACCESS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-network-wired text-cyan-500"></i> CAT6A &amp; FIBER OPTIC</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-video text-cyan-500"></i> 24/7 IP SURVEILLANCE</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-database text-cyan-500"></i> RAID DATA FORENSICS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-code text-cyan-500"></i> CLOUD ERP &amp; PORTALS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <!-- Set 2 (Seamless Loop) -->
+        <span class="flex items-center gap-3"><i class="fas fa-server text-cyan-500"></i> LINUX &amp; WINDOWS SERVERS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-phone-volume text-cyan-500"></i> ENTERPRISE VOIP &amp; PBX</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-fingerprint text-cyan-500"></i> AI BIOMETRIC ACCESS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-network-wired text-cyan-500"></i> CAT6A &amp; FIBER OPTIC</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-video text-cyan-500"></i> 24/7 IP SURVEILLANCE</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-database text-cyan-500"></i> RAID DATA FORENSICS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+        <span class="flex items-center gap-3"><i class="fas fa-code text-cyan-500"></i> CLOUD ERP &amp; PORTALS</span>
+        <span class="text-slate-300 dark:text-slate-700">//</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-28 sm:py-36 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <div class="inline-flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-cyan-600 dark:text-cyan-400 font-bold uppercase mb-3">
+            <span class="w-8 h-[2px] bg-cyan-500 rounded-full"></span>
+            System Capabilities
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Infrastructure <span class="text-slate-400 dark:text-slate-500">&amp;</span> Solutions
+          </h2>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400 max-w-md text-sm sm:text-base leading-relaxed">
+          End-to-end engineering from physical structured cabling to hardened enterprise servers. Click any module to inspect technical specifications.
+        </p>
+      </div>
+
+      <!-- Bento-Inspired Spotlight Grid -->
+      <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 1. PBX & VoIP Telephony -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" data-service="pbx">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fas fa-phone-volume"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_01</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">PBX &amp; VoIP Telephony</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              Configuration and deployment of enterprise-grade IP-PBX systems, SIP trunks, automated IVR routing, and unified corporate voice networks.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 2. Biometric Access Control -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" style="transition-delay: 0.06s" data-service="biometric">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fas fa-fingerprint"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_02</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Biometric Access Control</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              Implementation of AI facial recognition terminals, RFID &amp; fingerprint attendance sync, magnetic door interlocks, and centralized HR reporting.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 3. Server Administration -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" style="transition-delay: 0.12s" data-service="server">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fab fa-linux"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_03</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Server Administration</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              Hardened Linux &amp; Windows Server architecture, Active Directory governance, virtualization clusters, automated backups, and ERP hosting.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 4. Structured Networking -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" style="transition-delay: 0.18s" data-service="networking">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fas fa-network-wired"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_04</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Structured Networking</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              Certified Cat6A &amp; fiber optic cabling, clean server rack dressing, VLAN segmentation, firewall policies, and enterprise mesh Wi-Fi.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 5. Surveillance Systems -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" style="transition-delay: 0.24s" data-service="surveillance">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fas fa-video"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_05</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Surveillance Systems</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              Corporate-grade 4K IP CCTV architectures, smart motion analytics, redundant NVR storage, and encrypted remote command-center monitoring.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 6. Hardware Diagnostics -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" style="transition-delay: 0.30s" data-service="hardware">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_06</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Hardware Diagnostics</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              Component-level workstation &amp; server troubleshooting, preventive AMC maintenance, and rapid hardware replacement protocols.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 7. Enterprise Web Dev -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" style="transition-delay: 0.36s" data-service="webdev">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fas fa-code"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_07</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Enterprise Web Dev</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              High-velocity web applications, real-time executive dashboards, and secure corporate portals architected for zero-bottleneck scale.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 8. Data Forensics -->
+        <article class="spotlight-card group bg-white dark:bg-obsidian-900/80 border border-slate-200/90 dark:border-white/10 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 reveal" style="transition-delay: 0.42s" data-service="forensics">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white dark:group-hover:bg-cyan-500 dark:group-hover:text-obsidian-950 transition-all duration-300">
+                <i class="fas fa-database"></i>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 font-semibold">MOD_08</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Data Forensics</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-7">
+              Confidential recovery from corrupted RAID arrays, failing NVMe/SSD drives, and logical storage incidents under strict chain-of-custody.
+            </p>
+          </div>
+          <button type="button" class="open-service-modal relative z-10 inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-cyan-600 dark:text-cyan-400 group-hover:gap-3 transition-all text-left">
+            <span>INSPECT SPECS</span>
+            <i class="fas fa-arrow-right text-[11px]"></i>
+          </button>
+        </article>
+
+        <!-- 9. System Utilities CTA Feature Card -->
+        <article class="relative rounded-[1.25rem] p-8 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-900 via-obsidian-900 to-cyan-950 text-white border border-cyan-500/30 shadow-xl shadow-cyan-900/15 group reveal" style="transition-delay: 0.48s">
+          <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-500/25 blur-3xl group-hover:scale-125 transition-transform duration-500"></div>
+          <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(56,189,248,0.6) 1px, transparent 1px); background-size: 18px 18px;"></div>
+
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-400 text-2xl mb-6 group-hover:rotate-6 transition-transform">
+              <i class="fas fa-terminal"></i>
+            </div>
+            <span class="inline-block font-mono text-[10px] tracking-[0.2em] uppercase text-cyan-300 bg-cyan-500/15 border border-cyan-400/30 px-2.5 py-1 rounded-full mb-3">ONLINE SUITE</span>
+            <h3 class="font-display text-2xl font-bold mb-3">System Utilities</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-8">
+              Access our proprietary browser-based toolkit built for rapid network diagnostics, IT workflows, and enterprise productivity.
+            </p>
+          </div>
+
+          <a href="tools/index.html" class="btn-primary-pro relative z-10 w-full py-3.5 px-5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 font-mono text-xs font-bold tracking-widest flex items-center justify-center gap-2.5">
+            <span>ACCESS_TOOLS</span>
+            <i class="fas fa-arrow-up-right-from-square text-[11px]"></i>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOYMENT LIFECYCLE / WORKFLOW -->
+  <section class="py-24 border-y border-slate-200/80 dark:border-white/10 bg-white dark:bg-obsidian-900/40 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="font-mono text-xs tracking-[0.22em] text-cyan-600 dark:text-cyan-400 font-bold uppercase">Execution Protocol</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-3">Engineered for Zero-Friction Delivery</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <!-- Connecting Line (Desktop) -->
+        <div class="hidden lg:block absolute top-11 left-[12%] right-[12%] h-[1px] bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent"></div>
+
+        <div class="relative bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-white dark:bg-obsidian-950 border border-cyan-500/40 flex items-center justify-center font-mono text-sm font-bold text-cyan-600 dark:text-cyan-400 mb-5 shadow-sm">01</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Site &amp; Risk Audit</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Comprehensive topology mapping, bandwidth profiling, and physical/cyber vulnerability assessment.</p>
+        </div>
+
+        <div class="relative bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 rounded-2xl p-6 reveal" style="transition-delay: 0.1s">
+          <div class="w-11 h-11 rounded-xl bg-white dark:bg-obsidian-950 border border-cyan-500/40 flex items-center justify-center font-mono text-sm font-bold text-cyan-600 dark:text-cyan-400 mb-5 shadow-sm">02</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Precision Architecture</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Blueprint design with fault-tolerant redundancy, clean hardware selection, and clear SLA milestones.</p>
+        </div>
+
+        <div class="relative bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 rounded-2xl p-6 reveal" style="transition-delay: 0.2s">
+          <div class="w-11 h-11 rounded-xl bg-white dark:bg-obsidian-950 border border-cyan-500/40 flex items-center justify-center font-mono text-sm font-bold text-cyan-600 dark:text-cyan-400 mb-5 shadow-sm">03</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Hardened Rollout</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Zero-downtime deployment, rigorous load testing, encrypted configuration, and full rack documentation.</p>
+        </div>
+
+        <div class="relative bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 rounded-2xl p-6 reveal" style="transition-delay: 0.3s">
+          <div class="w-11 h-11 rounded-xl bg-white dark:bg-obsidian-950 border border-cyan-500/40 flex items-center justify-center font-mono text-sm font-bold text-cyan-600 dark:text-cyan-400 mb-5 shadow-sm">04</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">24/7 Proactive Care</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Continuous telemetry monitoring, rapid on-site Doha dispatch, and scheduled preventive updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION & MISSION SECTION -->
+  <section id="vision" class="py-28 sm:py-36 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+        <!-- Left Column: Directive & Vision -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-8 reveal">
+          <div>
+            <div class="inline-flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-cyan-600 dark:text-cyan-400 font-bold uppercase mb-3">
+              <span class="w-8 h-[2px] bg-cyan-500 rounded-full"></span>
+              Corporate Directive
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+              Built for <span class="text-gradient-pro">Absolute</span> Reliability
+            </h2>
+          </div>
+
+          <!-- Vision Bento Card -->
+          <div class="spotlight-card bg-white dark:bg-obsidian-900/85 border border-slate-200/90 dark:border-white/10 p-8 shadow-sm">
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 text-cyan-700 dark:text-cyan-400 font-mono text-xs font-bold mb-5">
+                <i class="fas fa-eye"></i> OUR VISION
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 text-base leading-relaxed">
+                To engineer the most robust and secure IT facility management network in Qatar—establishing industry benchmarks for technological integration, seamless operation, and uncompromising uptime.
+              </p>
+              <div class="mt-6 pt-5 border-t border-slate-100 dark:border-white/10 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-slate-400">
+                <span>ALIGNMENT: QATAR 2030</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold">VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Mission Parameters -->
+        <div class="lg:col-span-7 reveal" style="transition-delay: 0.15s">
+          <div class="h-full bg-white dark:bg-obsidian-900/85 border border-slate-200/90 dark:border-white/10 rounded-[1.25rem] p-8 sm:p-10 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-6 mb-7">
+                <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200/70 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-base">
+                    <i class="fas fa-crosshairs"></i>
+                  </span>
+                  Mission Parameters
+                </h3>
+                <span class="hidden sm:inline-block font-mono text-[11px] px-3 py-1 rounded-full bg-slate-100 dark:bg-obsidian-950 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/10">5 CORE PILLARS</span>
+              </div>
+
+              <ul class="space-y-4">
+                <li class="group flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors">
+                  <span class="mt-0.5 w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400 shrink-0 group-hover:bg-cyan-500 group-hover:text-white dark:group-hover:text-obsidian-950 transition-colors">01</span>
+                  <span class="text-slate-700 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">Deploy cost-effective, high-tier IT &amp; facility management services consistently exceeding enterprise SLA requirements.</span>
+                </li>
+                <li class="group flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors">
+                  <span class="mt-0.5 w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400 shrink-0 group-hover:bg-cyan-500 group-hover:text-white dark:group-hover:text-obsidian-950 transition-colors">02</span>
+                  <span class="text-slate-700 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">Enforce strict protocols of cyber defense, data integrity, and physical access security across every deployment.</span>
+                </li>
+                <li class="group flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors">
+                  <span class="mt-0.5 w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400 shrink-0 group-hover:bg-cyan-500 group-hover:text-white dark:group-hover:text-obsidian-950 transition-colors">03</span>
+                  <span class="text-slate-700 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">Maintain continuous operational synergy through proactive 24/7 server, storage, and network health telemetry.</span>
+                </li>
+                <li class="group flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors">
+                  <span class="mt-0.5 w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400 shrink-0 group-hover:bg-cyan-500 group-hover:text-white dark:group-hover:text-obsidian-950 transition-colors">04</span>
+                  <span class="text-slate-700 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">Empower engineering excellence via continuous certification and modern technological upskilling.</span>
+                </li>
+                <li class="group flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors">
+                  <span class="mt-0.5 w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400 shrink-0 group-hover:bg-cyan-500 group-hover:text-white dark:group-hover:text-obsidian-950 transition-colors">05</span>
+                  <span class="text-slate-700 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">Fortify Qatar's digital backbone by aligning corporate infrastructure with sustainable, future-proof tech standards.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-28 sm:py-36 relative border-t border-slate-200/80 dark:border-white/10 bg-white dark:bg-obsidian-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <div class="inline-flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-cyan-600 dark:text-cyan-400 font-bold uppercase mb-3">
+          <span class="w-6 h-[2px] bg-cyan-500 rounded-full"></span>
+          Communication Uplink
+          <span class="w-6 h-[2px] bg-cyan-500 rounded-full"></span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Establish <span class="text-gradient-pro">Connection</span>
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-4 text-sm sm:text-base">
+          Ready to upgrade your corporate infrastructure? Transmit your project scope or reach our Doha engineering desk directly.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Direct Channels -->
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <!-- Voice Channel -->
+          <div class="spotlight-card bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 p-6 flex items-center justify-between gap-4">
+            <div class="relative z-10 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-lg shrink-0 shadow-sm">
+                <i class="fas fa-phone-volume"></i>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] text-slate-500 tracking-widest uppercase">Voice.Channel</p>
+                <a href="tel:+97477519840" class="font-display text-lg font-bold text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">+974 7751 9840</a>
+              </div>
+            </div>
+            <button type="button" data-copy="+974 7751 9840" class="copy-btn relative z-10 w-9 h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-950 text-slate-500 hover:text-cyan-500 hover:border-cyan-500/40 flex items-center justify-center transition-colors" title="Copy phone number" aria-label="Copy phone number">
+              <i class="fas fa-copy text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Secure Mail -->
+          <div class="spotlight-card bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 p-6 flex items-center justify-between gap-4">
+            <div class="relative z-10 flex items-center gap-4 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-lg shrink-0 shadow-sm">
+                <i class="fas fa-envelope-open-text"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] text-slate-500 tracking-widest uppercase">Secure.Mail</p>
+                <a href="mailto:info@tech.strongwayqatar.com" class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors truncate block">info@tech.strongwayqatar.com</a>
+              </div>
+            </div>
+            <button type="button" data-copy="info@tech.strongwayqatar.com" class="copy-btn relative z-10 w-9 h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-950 text-slate-500 hover:text-cyan-500 hover:border-cyan-500/40 flex items-center justify-center shrink-0 transition-colors" title="Copy email address" aria-label="Copy email address">
+              <i class="fas fa-copy text-xs"></i>
+            </button>
+          </div>
+
+          <!-- HQ Coordinates -->
+          <div class="spotlight-card bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 p-6 flex items-center gap-4">
+            <div class="relative z-10 w-12 h-12 rounded-xl bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-lg shrink-0 shadow-sm">
+              <i class="fas fa-location-crosshairs"></i>
+            </div>
+            <div class="relative z-10">
+              <p class="font-mono text-[11px] text-slate-500 tracking-widest uppercase">HQ.Coordinates</p>
+              <p class="font-display text-lg font-bold text-slate-900 dark:text-white">Doha, State of Qatar</p>
+              <p class="font-mono text-[11px] text-slate-500 mt-0.5">25.2854° N, 51.5310° E</p>
+            </div>
+          </div>
+
+          <!-- Instant WhatsApp Card -->
+          <a href="https://wa.me/97477519840" target="_blank" rel="noopener" class="group flex items-center justify-between p-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/20 hover:shadow-emerald-500/35 hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div>
+                <p class="font-mono text-[10px] tracking-widest uppercase text-emerald-100">Instant Dispatch</p>
+                <p class="font-display text-lg font-bold">Chat on WhatsApp</p>
+              </div>
+            </div>
+            <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- Enterprise Terminal Form -->
+        <div class="lg:col-span-7 reveal" style="transition-delay: 0.15s">
+          <form id="contactForm" class="rounded-[1.25rem] bg-slate-50 dark:bg-obsidian-900 border border-slate-200/90 dark:border-white/10 overflow-hidden shadow-xl shadow-slate-900/5 dark:shadow-none">
+            <!-- Terminal Chrome Bar -->
+            <div class="h-11 bg-slate-100 dark:bg-obsidian-950 border-b border-slate-200 dark:border-white/10 px-5 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">transmission_uplink.sh</span>
+              </div>
+              <span class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <i class="fas fa-lock text-[9px]"></i> TLS 1.3 ENCRYPTED
+              </span>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inputName" class="block font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400 mb-2">&gt;_ IDENTIFIER *</label>
+                  <input id="inputName" type="text" required class="pro-input w-full bg-white dark:bg-obsidian-950/80 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white px-4 py-3.5 rounded-xl font-sans text-sm placeholder-slate-400 dark:placeholder-slate-600" placeholder="Your Full Name or Company">
+                </div>
+                <div>
+                  <label for="inputEmail" class="block font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400 mb-2">&gt;_ CONTACT.URI *</label>
+                  <input id="inputEmail" type="email" required class="pro-input w-full bg-white dark:bg-obsidian-950/80 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white px-4 py-3.5 rounded-xl font-sans text-sm placeholder-slate-400 dark:placeholder-slate-600" placeholder="name@company.com">
+                </div>
+              </div>
+
+              <div>
+                <label for="serviceSelect" class="block font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400 mb-2">&gt;_ REQUIRED.PROTOCOL *</label>
+                <div class="relative">
+                  <select id="serviceSelect" required class="pro-input w-full bg-white dark:bg-obsidian-950/80 border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-200 px-4 py-3.5 rounded-xl font-sans text-sm appearance-none cursor-pointer pr-10">
+                    <option value="" disabled selected>Select Infrastructure Service...</option>
+                    <option value="PBX & VoIP Telephony">PBX &amp; VoIP Telephony</option>
+                    <option value="Biometric Access Control">Biometric Access Control</option>
+                    <option value="Server Administration">Server Administration</option>
+                    <option value="Structured Networking">Structured Networking</option>
+                    <option value="Surveillance Systems">Surveillance Systems</option>
+                    <option value="Hardware Diagnostics">Hardware Diagnostics</option>
+                    <option value="Enterprise Web Dev">Enterprise Web Dev</option>
+                    <option value="Data Forensics">Data Forensics</option>
+                  </select>
+                  <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
+                </div>
+              </div>
+
+              <div>
+                <label for="inputPayload" class="block font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400 mb-2">&gt;_ DATA.PAYLOAD *</label>
+                <textarea id="inputPayload" rows="4" required class="pro-input w-full bg-white dark:bg-obsidian-950/80 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white px-4 py-3.5 rounded-xl font-sans text-sm placeholder-slate-400 dark:placeholder-slate-600 resize-none" placeholder="Describe your site size, requirements, or timeline..."></textarea>
+              </div>
+
+              <button id="submitBtn" type="submit" class="btn-primary-pro w-full py-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-500 dark:to-blue-500 text-white dark:text-obsidian-950 font-mono text-xs sm:text-sm font-bold tracking-[0.18em] flex items-center justify-center gap-3 shadow-lg shadow-cyan-500/20">
+                <span>TRANSMIT DATA</span>
+                <i class="fas fa-paper-plane text-xs"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-100 dark:bg-obsidian-950 border-t border-slate-200 dark:border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-200 dark:border-white/10">
+
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3.5 mb-5">
+            <img src="https://strongwayqatar.com/images/logo.png" alt="Strong Way Logo" class="h-10 w-auto dark:brightness-125">
+            <div>
+              <span class="font-display font-bold text-xl text-slate-900 dark:text-white tracking-tight block leading-none">STRONG WAY</span>
+              <span class="font-mono text-[10px] tracking-[0.2em] text-cyan-600 dark:text-cyan-400 font-semibold">IT &amp; FACILITY MANAGEMENT</span>
+            </div>
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
+            Engineering robust digital and physical infrastructure solutions for the modern enterprise sector across the State of Qatar.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://wa.me/97477519840" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:border-emerald-500 hover:text-emerald-500 transition-all hover:-translate-y-0.5 shadow-sm" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp text-base"></i>
+            </a>
+            <a href="mailto:info@tech.strongwayqatar.com" class="w-10 h-10 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:border-cyan-500 hover:text-cyan-500 transition-all hover:-translate-y-0.5 shadow-sm" aria-label="Email">
+              <i class="fas fa-envelope text-sm"></i>
+            </a>
+            <a href="tel:+97477519840" class="w-10 h-10 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:border-cyan-500 hover:text-cyan-500 transition-all hover:-translate-y-0.5 shadow-sm" aria-label="Call">
+              <i class="fas fa-phone text-sm"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-mono text-xs font-bold tracking-[0.2em] text-cyan-600 dark:text-cyan-400 uppercase mb-5">System Links</h4>
+          <ul class="space-y-3 text-sm font-medium">
+            <li><a href="#home" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors">Home</a></li>
+            <li><a href="#services" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors">Capabilities</a></li>
+            <li><a href="#vision" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors">Directive &amp; Vision</a></li>
+            <li><a href="https://strongwayqatar.com/#about" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors">About Strong Way</a></li>
+            <li><a href="tools/index.html" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors">IT System Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-mono text-xs font-bold tracking-[0.2em] text-cyan-600 dark:text-cyan-400 uppercase mb-5">Core Protocols</h4>
+          <ul class="grid grid-cols-2 gap-y-3 gap-x-4 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Telephony VoIP</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Linux/Win Servers</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Biometrics</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Structured Cabling</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>IP Surveillance</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Data Forensics</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs text-slate-500">
+        <p>&copy; <span id="year"></span> STRONG WAY W.L.L. ALL RIGHTS RESERVED.</p>
+        <p>SYSTEM ARCHITECT: <span class="text-cyan-600 dark:text-cyan-400 font-bold">MOHAMED IFAN</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SERVICE SPECIFICATION MODAL -->
+  <div id="serviceModal" class="fixed inset-0 z-[90] opacity-0 invisible pointer-events-none flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel relative w-full max-w-xl rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-cyan-500/30 shadow-2xl overflow-hidden">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-obsidian-950 border-b border-slate-200 dark:border-white/10">
+        <span id="modalCode" class="font-mono text-xs font-bold tracking-widest text-cyan-600 dark:text-cyan-400">SPEC // MODULE</span>
+        <button id="closeModalBtn" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-cyan-500 flex items-center justify-center transition-colors" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center gap-4 mb-5">
+          <div id="modalIconWrap" class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-2xl shrink-0">
+            <i id="modalIcon" class="fas fa-server"></i>
+          </div>
+          <div>
+            <h3 id="modalTitle" class="font-display text-2xl font-bold text-slate-900 dark:text-white">Service Title</h3>
+            <p id="modalTagline" class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enterprise Deployment Standard</p>
+          </div>
+        </div>
+
+        <p id="modalDesc" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6"></p>
+
+        <div class="mb-7">
+          <h4 class="font-mono text-[11px] font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase mb-3">Key Engineering Deliverables</h4>
+          <ul id="modalSpecs" class="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-slate-100 dark:border-white/10">
+          <button id="modalRequestBtn" type="button" class="btn-primary-pro w-full sm:flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-500 dark:to-blue-500 text-white dark:text-obsidian-950 font-mono text-xs font-bold tracking-wider flex items-center justify-center gap-2">
+            <span>REQUEST THIS SOLUTION</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <a href="https://wa.me/97477519840" target="_blank" rel="noopener" class="w-full sm:w-auto py-3.5 px-5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 font-mono text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+            <i class="fab fa-whatsapp text-base"></i> WHATSAPP
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING ACTION CLUSTER (Back-to-Top + WhatsApp) -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-center gap-3">
+    <button id="backToTop" class="w-11 h-11 rounded-full bg-white/90 dark:bg-obsidian-900/90 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-cyan-400 shadow-lg backdrop-blur-md flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:border-cyan-500 hover:-translate-y-0.5" aria-label="Back to top">
+      <i class="fas fa-arrow-up text-sm"></i>
+    </button>
+
+    <a href="https://wa.me/97477519840" target="_blank" rel="noopener" class="group relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-[0_8px_28px_rgba(16,185,129,0.45)] flex items-center justify-center hover:scale-110 transition-all duration-300" aria-label="Chat on WhatsApp">
+      <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-25"></span>
+      <i class="fab fa-whatsapp text-2xl relative z-10"></i>
+      <span class="absolute right-16 whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-[11px] opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-lg">
+        24/7 Support Desk
+      </span>
+    </a>
+  </div>
+
+  <!-- INTERACTIVE ENGINE SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. PRELOADER SEQUENCE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('preloader-bar');
+      const preloader = document.getElementById('preloader');
+      requestAnimationFrame(() => { bar.style.width = '100%'; });
+      setTimeout(() => { preloader.classList.add('loaded'); }, 480);
+    });
+
+    // =========================================================================
+    // 2. THEME TOGGLE (Auto Day/Night + Manual Override)
+    // =========================================================================
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+    document.getElementById('themeToggle').addEventListener('click', toggleDarkMode);
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleDarkMode);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // 3. INTERACTIVE PARTICLE CONSTELLATION CANVAS (Hero Background)
+    // =========================================================================
+    (function initNetworkCanvas() {
+      const canvas = document.getElementById('networkCanvas');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+      const mouse = { x: null, y: null, radius: 150 };
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        const count = Math.min(Math.floor((width * height) / 19000), 65);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+      resize();
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+        const dotColor = isDark ? 'rgba(56, 189, 248, 0.55)' : 'rgba(2, 132, 199, 0.35)';
+        const lineRgb = isDark ? '6, 182, 212' : '2, 132, 199';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 135) * (isDark ? 0.22 : 0.14)})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (mDist < mouse.radius) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mDist / mouse.radius) * 0.38})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // =========================================================================
+    // 4. HERO TYPING ENGINE & LIVE TELEMETRY TICKER
+    // =========================================================================
+    const words = ['IT SYSTEMS', 'CYBER SECURITY', 'DATA NETWORKS', 'INFRASTRUCTURE'];
+    let wordIndex = 0, charIndex = words[0].length, isDeleting = true;
+    const typedText = document.getElementById('typedText');
+
+    function typeLoop() {
+      const current = words[wordIndex];
+      if (isDeleting) {
+        typedText.textContent = current.substring(0, --charIndex);
+        if (charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          return setTimeout(typeLoop, 380);
+        }
+      } else {
+        typedText.textContent = current.substring(0, ++charIndex);
+        if (charIndex === current.length) {
+          isDeleting = true;
+          return setTimeout(typeLoop, 2600);
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 36 : 85);
+    }
+    setTimeout(typeLoop, 2400);
+
+    // Live Telemetry Console Ticker
+    const logs = [
+      '[OK] Enterprise VoIP SIP Trunk synchronized',
+      '[OK] Biometric node #14 facial hash verified',
+      '[OK] RAID-10 storage array integrity: 100%',
+      '[OK] Doha-HQ Fiber Gateway latency: 1.2ms',
+      '[OK] 4K IP-CCTV NVR archive encrypted (AES-256)',
+      '[OK] Linux Cluster kernel patch verified'
+    ];
+    let logIdx = 0;
+    const liveLogEl = document.getElementById('liveLog');
+    if (liveLogEl) {
+      setInterval(() => {
+        liveLogEl.style.opacity = '0';
+        setTimeout(() => {
+          logIdx = (logIdx + 1) % logs.length;
+          liveLogEl.textContent = logs[logIdx];
+          liveLogEl.style.opacity = '1';
+        }, 280);
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 5. SCROLL PROGRESS, FLOATING NAVBAR & BACK-TO-TOP
+    // =========================================================================
+    const scrollProgress = document.getElementById('scroll-progress');
+    const navInner = document.getElementById('nav-inner');
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+    const sections = Array.from(navLinks).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+      scrollProgress.style.transform = `scaleX(${progress})`;
+
+      if (scrollTop > 40) {
+        navbar.classList.remove('py-4');
+        navbar.classList.add('py-2.5');
+        navInner.classList.add(
+          'nav-scrolled',
+          'bg-white/85', 'dark:bg-obsidian-900/80',
+          'border-slate-200/80', 'dark:border-white/10',
+          'shadow-lg', 'shadow-slate-900/5', 'dark:shadow-black/40'
+        );
+        navInner.classList.remove('border-transparent');
+      } else {
+        navbar.classList.add('py-4');
+        navbar.classList.remove('py-2.5');
+        navInner.classList.remove(
+          'nav-scrolled',
+          'bg-white/85', 'dark:bg-obsidian-900/80',
+          'border-slate-200/80', 'dark:border-white/10',
+          'shadow-lg', 'shadow-slate-900/5', 'dark:shadow-black/40'
+        );
+        navInner.classList.add('border-transparent');
+      }
+
+      // Back-to-top visibility
+      if (scrollTop > 450) {
+        backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      } else {
+        backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }
+
+      // Active section spy
+      let currentId = 'home';
+      for (const sec of sections) {
+        if (scrollTop >= sec.offsetTop - 180) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('active-link', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // =========================================================================
+    // 6. MOUSE SPOTLIGHT TRACKER (Linear / Stripe Effect)
+    // =========================================================================
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // =========================================================================
+    // 7. SCROLL REVEALS & PRECISION COUNTERS
+    // =========================================================================
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1400;
+        const start = performance.now();
+
+        function tick(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (t < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toFixed(decimals);
+        }
+        requestAnimationFrame(tick);
+        counterObs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+    // =========================================================================
+    // 8. MOBILE DRAWER
+    // =========================================================================
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMenu(forceClose = false) {
+      const open = !forceClose && mobileMenu.classList.contains('translate-x-full');
+      mobileMenu.classList.toggle('translate-x-full', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    document.getElementById('menuToggle').addEventListener('click', () => toggleMenu());
+    document.getElementById('menuClose').addEventListener('click', () => toggleMenu(true));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => toggleMenu(true)));
+
+    // =========================================================================
+    // 9. INTERACTIVE SERVICE SPECIFICATION MODAL
+    // =========================================================================
+    const SERVICE_SPECS = {
+      pbx: {
+        code: 'SPEC // MOD_01',
+        title: 'PBX & VoIP Telephony',
+        tagline: 'Unified Enterprise Voice Architecture',
+        icon: 'fa-phone-volume',
+        desc: 'We architect, deploy, and maintain scalable IP-PBX communications designed for zero dropped calls, seamless multi-branch extensions, and crystal-clear HD voice routing across Qatar.',
+        specs: ['IP-PBX & SIP Trunking', 'Multi-Level IVR Auto-Attendant', 'Call Recording & Analytics', 'Softphone & Mobile Extensions', 'Failover PSTN Backup', '24/7 QoS Voice Monitoring']
+      },
+      biometric: {
+        code: 'SPEC // MOD_02',
+        title: 'Biometric Access Control',
+        tagline: 'AI Identity & Physical Security Governance',
+        icon: 'fa-fingerprint',
+        desc: 'High-precision access control and workforce attendance ecosystems combining contactless AI facial recognition, encrypted RFID cards, and electromagnetic door interlocks.',
+        specs: ['AI Facial Recognition Terminals', 'Fingerprint & RFID Multi-Auth', 'HR & Payroll Attendance Sync', 'Magnetic & Strike Door Locks', 'Visitor Access Management', 'Real-Time Audit Logs']
+      },
+      server: {
+        code: 'SPEC // MOD_03',
+        title: 'Server Administration',
+        tagline: 'High-Availability Compute & ERP Hosting',
+        icon: 'fa-server',
+        desc: 'Complete lifecycle engineering for Linux and Windows Server racks, virtualization hosts, enterprise Active Directory domains, and business-critical ERP systems.',
+        specs: ['Linux & Windows Server Hardening', 'VMware / Hyper-V Virtualization', 'Active Directory & Group Policy', 'Automated Offsite Backups', 'ERP & Database Tuning', 'Zero-Downtime Patching']
+      },
+      networking: {
+        code: 'SPEC // MOD_04',
+        title: 'Structured Networking',
+        tagline: 'Certified Fiber, Copper & Enterprise Wi-Fi',
+        icon: 'fa-network-wired',
+        desc: 'Clean, Fluke-tested structured cabling and enterprise routing architectures built to sustain heavy corporate workloads without latency spikes or bottlenecks.',
+        specs: ['Cat6A & Fiber Optic Backbone', 'Precision Server Rack Dressing', 'Managed Switches & VLANs', 'Next-Gen Firewall & VPN', 'Enterprise Wi-Fi 6/6E Mesh', 'Fluke Certification & Labeling']
+      },
+      surveillance: {
+        code: 'SPEC // MOD_05',
+        title: 'Surveillance Systems',
+        tagline: '24/7 Intelligent IP CCTV Monitoring',
+        icon: 'fa-video',
+        desc: 'Corporate-grade security camera ecosystems delivering ultra-sharp low-light visibility, AI perimeter alerts, redundant NVR retention, and secure mobile/desktop viewing.',
+        specs: ['4K Ultra-HD IP Cameras', 'AI Perimeter & ANPR Analytics', 'Redundant RAID NVR Storage', 'Night-Vision & Thermal Optics', 'Encrypted Remote Mobile View', 'Central Control Room Setup']
+      },
+      hardware: {
+        code: 'SPEC // MOD_06',
+        title: 'Hardware Diagnostics',
+        tagline: 'Rapid Troubleshooting & Enterprise AMC',
+        icon: 'fa-microchip',
+        desc: 'Component-level IT diagnostics, fleet maintenance, and proactive Annual Maintenance Contracts (AMC) ensuring zero disruption to executive and operational teams.',
+        specs: ['Workstation & Server Repair', 'Preventive AMC Health Checks', 'Thermal & Power Diagnostics', 'Enterprise Printer & Peripherals', 'Rapid Swap Standby Units', 'On-Site Doha SLA Dispatch']
+      },
+      webdev: {
+        code: 'SPEC // MOD_07',
+        title: 'Enterprise Web Dev',
+        tagline: 'High-Performance Corporate Platforms',
+        icon: 'fa-code',
+        desc: 'Custom-engineered web applications, internal operations portals, and executive analytics dashboards optimized for speed, cybersecurity, and effortless usability.',
+        specs: ['Custom Corporate Portals', 'Real-Time KPI Dashboards', 'API & ERP Integrations', 'SSL & OWASP Hardening', 'Cloud & CDN Acceleration', 'Responsive UI/UX Systems']
+      },
+      forensics: {
+        code: 'SPEC // MOD_08',
+        title: 'Data Forensics',
+        tagline: 'Mission-Critical Storage Restoration',
+        icon: 'fa-database',
+        desc: 'Confidential, high-success recovery of mission-critical corporate databases and files from damaged RAID arrays, corrupted partitions, and failing SSD/HDD media.',
+        specs: ['RAID 0/5/6/10 Reconstruction', 'SSD, NVMe & HDD Recovery', 'Corrupted Database Repair', 'Deleted Partition Restoration', 'Strict NDA Confidentiality', 'Verified Checksum Delivery']
+      }
+    };
+
+    const modal = document.getElementById('serviceModal');
+    let activeServiceTitle = '';
+
+    function openServiceModal(key) {
+      const data = SERVICE_SPECS[key];
+      if (!data) return;
+      activeServiceTitle = data.title;
+      document.getElementById('modalCode').textContent = data.code;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalTagline').textContent = data.tagline;
+      document.getElementById('modalDesc').textContent = data.desc;
+      document.getElementById('modalIcon').className = `fas ${data.icon}`;
+
+      const list = document.getElementById('modalSpecs');
+      list.innerHTML = data.specs.map(s => `
+        <li class="flex items-center gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-obsidian-950/70 border border-slate-100 dark:border-white/5">
+          <i class="fas fa-check text-cyan-500 text-xs"></i>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      modal.classList.add('modal-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      modal.classList.remove('modal-open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('#servicesGrid article[data-service]').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', () => openServiceModal(card.dataset.service));
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeServiceModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeServiceModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeServiceModal(); });
+
+    document.getElementById('modalRequestBtn').addEventListener('click', () => {
+      closeServiceModal();
+      const select = document.getElementById('serviceSelect');
+      for (const opt of select.options) {
+        if (opt.value === activeServiceTitle) {
+          select.value = opt.value;
+          break;
+        }
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('inputName').focus(), 650);
+    });
+
+    // =========================================================================
+    // 10. COPY TO CLIPBOARD & TOAST NOTIFICATION
+    // =========================================================================
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimer;
+
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-x-[130%]');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('translate-x-[130%]'), 2800);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.copy;
+        navigator.clipboard?.writeText(text).then(() => {
+          showToast(`Copied: ${text}`);
+        }).catch(() => showToast(`Ready: ${text}`));
+      });
+    });
+
+    // =========================================================================
+    // 11. TERMINAL FORM TRANSMISSION SIMULATION
+    // =========================================================================
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+
+      btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> <span>ENCRYPTING PAYLOAD...</span>';
+
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check-circle"></i> <span>TRANSMISSION CONFIRMED</span>';
+        btn.classList.remove('from-cyan-600', 'to-blue-600', 'dark:from-cyan-500', 'dark:to-blue-500');
+        btn.classList.add('bg-emerald-500', 'text-white', 'dark:text-obsidian-950');
+        showToast('Inquiry transmitted securely. Our Doha desk will respond shortly.');
+      }, 900);
+
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+        btn.classList.add('from-cyan-600', 'to-blue-600', 'dark:from-cyan-500', 'dark:to-blue-500');
+        btn.classList.remove('bg-emerald-500');
+        this.reset();
+      }, 3600);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWFM – PDF & Image Converter</title>
+  <link rel="icon" type="image/png" href="https://strongwayqatar.com/images/logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root { color-scheme: light; }
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-900">
+  <header class="sticky top-0 z-20 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/90 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <img src="https://strongwayqatar.com/images/logo.png" alt="SWFM logo" class="h-10 w-10 rounded-xl object-contain bg-white shadow-sm ring-1 ring-slate-200" />
+      <div class="flex items-baseline gap-2">
+        <span class="font-black tracking-tight text-2xl">SWFM</span>
+        <span class="text-slate-500 font-medium">Converter</span>
+      </div>
+      <div class="ml-auto hidden sm:flex items-center gap-2 text-xs text-slate-500">
+        <span class="px-2 py-1 rounded-full bg-slate-100">100% in-browser</span>
+        <span class="px-2 py-1 rounded-full bg-slate-100">No uploads</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="mb-8 text-center">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">PDF ⇄ Image Converter</h1>
+      <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Convert PDF pages to PNG/JPEG images, or stitch images into a single PDF. Everything runs locally in your browser – your files never leave your device.</p>
+    </div>
+
+    <div class="flex justify-center mb-6">
+      <div class="inline-flex p-1 rounded-2xl bg-slate-200/70 backdrop-blur shadow-inner">
+        <button id="tab-pdf-to-img" class="px-5 py-2.5 rounded-xl font-semibold transition bg-slate-900 text-white shadow">PDF → Images</button>
+        <button id="tab-img-to-pdf" class="px-5 py-2.5 rounded-xl font-semibold transition text-slate-700 hover:text-slate-900">Images → PDF</button>
+      </div>
+    </div>
+
+    <!-- PDF to Images -->
+    <section id="panel-pdf-to-img" class="">
+      <div class="grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start">
+        <div class="space-y-4">
+          <div id="pdf-drop" class="group relative border-2 border-dashed border-slate-300 rounded-[1.6rem] p-8 text-center bg-white hover:border-sky-300 transition shadow-sm">
+            <div class="absolute inset-0 rounded-[1.6rem] pointer-events-none group-hover:shadow-[inset_0_0_0_1px_rgba(14,165,233,0.3)]"></div>
+            <div class="text-6xl mb-3 select-none">📄</div>
+            <p class="text-lg font-semibold">Drop a PDF here</p>
+            <p class="text-slate-500 mt-1">or choose a file from your computer</p>
+            <label class="mt-5 inline-block">
+              <input id="pdf-input" type="file" accept="application/pdf" class="hidden" />
+              <span class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white font-medium shadow hover:bg-slate-800 active:scale-[0.98] transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16a1 1 0 0 1-1-1V9.41l-1.3 1.3a1 1 0 1 1-1.4-1.42l3-3a1 1 0 0 1 1.4 0l3 3a1 1 0 1 1-1.4 1.42L13 9.4V15a1 1 0 0 1-1 1z"/><path d="M5 18a1 1 0 0 1 0-2h14a1 1 0 1 1 0 2H5z"/></svg>
+                Choose PDF
+              </span>
+            </label>
+            <p id="pdf-status" class="mt-4 text-sm text-slate-500">No file selected.</p>
+          </div>
+
+          <div class="bg-white rounded-[1.4rem] shadow-sm ring-1 ring-slate-200 p-5">
+            <div class="grid sm:grid-cols-3 gap-4 items-end">
+              <div>
+                <label class="block text-sm font-semibold mb-1.5">Image format</label>
+                <select id="pdf-format" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-sky-400">
+                  <option value="png">PNG (lossless)</option>
+                  <option value="jpeg">JPEG (smaller)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1.5">Quality / Scale <span id="pdf-scale-val" class="text-slate-500 font-medium">2.0</span>x</label>
+                <input id="pdf-scale" type="range" min="1" max="3" step="0.1" value="2" class="w-full accent-sky-600" />
+                <div class="flex justify-between text-xs text-slate-400 mt-1"><span>1×</span><span>3×</span></div>
+              </div>
+              <div>
+                <button id="pdf-convert" disabled class="w-full px-4 py-3 rounded-xl bg-sky-600 text-white font-semibold shadow hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition">
+                  Convert to images
+                </button>
+              </div>
+            </div>
+            <p class="mt-3 text-xs text-slate-500">Higher scale = sharper images but larger files. Rendering is performed locally using PDF.js.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-lg">Output</h3>
+            <span class="text-xs text-slate-500">Click any image to download individually</span>
+          </div>
+          <div id="pdf-results-wrap" class="bg-slate-100/70 rounded-[1.4rem] p-4 ring-1 ring-slate-200 min-h-[280px]">
+            <div id="pdf-results" class="grid sm:grid-cols-2 gap-4"></div>
+            <div id="pdf-empty" class="text-center py-16 text-slate-500">
+              <div class="text-5xl mb-3">🖼️</div>
+              <p class="font-medium">No images yet</p>
+              <p class="text-sm">Convert a PDF to see page previews here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Images to PDF -->
+    <section id="panel-img-to-pdf" class="hidden">
+      <div class="grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start">
+        <div class="space-y-4">
+          <div id="img-drop" class="group relative border-2 border-dashed border-slate-300 rounded-[1.6rem] p-8 text-center bg-white hover:border-emerald-300 transition shadow-sm">
+            <div class="text-6xl mb-3 select-none">🖼️</div>
+            <p class="text-lg font-semibold">Drop images here</p>
+            <p class="text-slate-500 mt-1">PNG, JPG, WEBP… add as many as you like</p>
+            <label class="mt-5 inline-block">
+              <input id="img-input" type="file" accept="image/*" multiple class="hidden" />
+              <span class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white font-medium shadow hover:bg-slate-800 active:scale-[0.98] transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2h-5v5a1 1 0 1 1-2 0v-5H6a1 1 0 1 1 0-2h5V6a1 1 0 0 1 1-1z"/></svg>
+                Choose images
+              </span>
+            </label>
+            <p class="mt-4 text-xs text-slate-500">Drag list items to reorder pages. All processing stays in your browser.</p>
+          </div>
+
+          <div class="bg-white rounded-[1.4rem] shadow-sm ring-1 ring-slate-200">
+            <div class="px-5 pt-4 flex items-center justify-between">
+              <h4 class="font-semibold">Pages</h4>
+              <span id="img-count" class="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-600">0 images</span>
+            </div>
+            <ul id="img-list" class="p-3 space-y-2 max-h-[360px] overflow-auto scrollbar-thin"></ul>
+            <div id="img-empty" class="px-6 pb-6 text-center text-slate-500">
+              <p class="text-sm">No images yet. Add files above.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-[1.6rem] shadow-sm ring-1 ring-slate-200 p-5">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-sm font-semibold mb-1.5">Page size</label>
+                <select id="page-size" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                  <option value="a4">A4 (210×297 mm)</option>
+                  <option value="letter">Letter (8.5×11 in)</option>
+                  <option value="auto">Auto (match image)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1.5">Orientation</label>
+                <select id="orientation" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                  <option value="portrait">Portrait</option>
+                  <option value="landscape">Landscape</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1.5">Margin</label>
+                <input id="margin" type="number" value="12" min="0" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+                <p class="text-[11px] text-slate-400 mt-1">mm for A4/Letter, points for Auto</p>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1.5">Fit</label>
+                <select id="fit" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                  <option value="contain">Contain (no crop)</option>
+                  <option value="cover">Cover (fill page)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <button id="img-generate" disabled class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition">
+                Generate PDF
+              </button>
+              <span id="img-status" class="text-sm text-slate-500"></span>
+              <button id="img-clear" class="ml-auto text-sm text-slate-500 hover:text-rose-600">Clear all</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-slate-900 text-slate-100 rounded-[1.6rem] p-6 shadow-lg">
+            <h3 class="font-bold text-lg mb-2">Tips for best results</h3>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+              <li>Use “Contain” to keep the whole photo visible; “Cover” fills the page and may crop edges.</li>
+              <li>“Auto” creates a page sized to each image – great for mixed dimensions.</li>
+              <li>Reorder by dragging the list. Remove an image with the × button.</li>
+              <li>Large images are compressed to JPEG inside the PDF for smaller files.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-[1.6rem] p-5 ring-1 ring-slate-200">
+            <h4 class="font-semibold mb-2">Privacy</h4>
+            <p class="text-sm text-slate-600">Files are processed locally with JavaScript. Nothing is uploaded to a server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 py-10 text-center text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col items-center gap-3">
+      <div class="flex items-center gap-2">
+        <img src="https://strongwayqatar.com/images/logo.png" class="h-7 w-7 rounded-lg opacity-90" alt="SWFM" />
+        <span class="font-extrabold tracking-tight text-slate-700">SWFM</span>
+        <span class="text-slate-400">• PDF & Image Converter</span>
+      </div>
+      <p>Created by Mohamed Ifan</p>
+      <p class="text-xs text-slate-400">© 2026 SWFM. All processing happens in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script>
+    // Configure PDF.js worker
+    if (window['pdfjsLib']) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- App -->
+  <script>
+  (() => {
+    // ---------- Helpers ----------
+    const $ = (sel) => document.querySelector(sel);
+    const fmtBytes = (b) => {
+      if (b < 1024) return b + ' B';
+      if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+      return (b/1024/1024).toFixed(2) + ' MB';
+    };
+    const toast = (msg) => {
+      const el = document.createElement('div');
+      el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm shadow-lg z-50';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .4s'; }, 1800);
+      setTimeout(() => el.remove(), 2300);
+    };
+
+    // ---------- Tabs ----------
+    const tabPdfToImg = $('#tab-pdf-to-img');
+    const tabImgToPdf = $('#tab-img-to-pdf');
+    const panelPdfToImg = $('#panel-pdf-to-img');
+    const panelImgToPdf = $('#panel-img-to-pdf');
+
+    function activate(tab) {
+      const isPdf = tab === 'pdf';
+      tabPdfToImg.classList.toggle('bg-slate-900', isPdf);
+      tabPdfToImg.classList.toggle('text-white', isPdf);
+      tabPdfToImg.classList.toggle('shadow', isPdf);
+      tabImgToPdf.classList.toggle('bg-slate-900', !isPdf);
+      tabImgToPdf.classList.toggle('text-white', !isPdf);
+      tabImgToPdf.classList.toggle('shadow', !isPdf);
+      panelPdfToImg.classList.toggle('hidden', !isPdf);
+      panelImgToPdf.classList.toggle('hidden', isPdf);
+    }
+    tabPdfToImg.addEventListener('click', () => activate('pdf'));
+    tabImgToPdf.addEventListener('click', () => activate('img'));
+    activate('pdf');
+
+    // ---------- PDF → Images ----------
+    const pdfInput = $('#pdf-input');
+    const pdfDrop = $('#pdf-drop');
+    const pdfFormat = $('#pdf-format');
+    const pdfScale = $('#pdf-scale');
+    const pdfScaleVal = $('#pdf-scale-val');
+    const pdfConvertBtn = $('#pdf-convert');
+    const pdfResults = $('#pdf-results');
+    const pdfResultsWrap = $('#pdf-results-wrap');
+    const pdfEmpty = $('#pdf-empty');
+    const pdfStatus = $('#pdf-status');
+
+    let pdfFile = null;
+    let renderedPages = [];
+
+    pdfScale.addEventListener('input', () => {
+      pdfScaleVal.textContent = parseFloat(pdfScale.value).toFixed(1);
+    });
+
+    function handlePdfFile(file) {
+      if (!file || file.type !== 'application/pdf') {
+        toast('Please select a PDF file.');
+        return;
+      }
+      pdfFile = file;
+      pdfStatus.textContent = `Selected: ${file.name} (${fmtBytes(file.size)})`;
+      pdfConvertBtn.disabled = false;
+      toast('PDF ready to convert');
+    }
+
+    pdfInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (f) handlePdfFile(f);
+    });
+
+    ['dragenter','dragover'].forEach(ev => pdfDrop.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      pdfDrop.classList.add('ring-2','ring-sky-400');
+    }));
+    ['dragleave','drop'].forEach(ev => pdfDrop.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      pdfDrop.classList.remove('ring-2','ring-sky-400');
+    }));
+    pdfDrop.addEventListener('drop', (e) => {
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handlePdfFile(f);
+    });
+
+    pdfConvertBtn.addEventListener('click', async () => {
+      if (!pdfFile) return;
+      pdfConvertBtn.disabled = true;
+      pdfResults.innerHTML = '';
+      pdfEmpty.classList.add('hidden');
+      renderedPages = [];
+      // remove previous zip button
+      const oldZip = document.getElementById('pdf-zip');
+      if (oldZip) oldZip.remove();
+      pdfStatus.textContent = 'Reading PDF...';
+      try {
+        const buf = await pdfFile.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({ data: buf });
+        const pdf = await loadingTask.promise;
+        const numPages = pdf.numPages;
+        pdfStatus.textContent = `Rendering ${numPages} page(s)...`;
+        const scale = parseFloat(pdfScale.value);
+        const format = pdfFormat.value; // png or jpeg
+
+        for (let i = 1; i <= numPages; i++) {
+          const page = await pdf.getPage(i);
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const mime = format === 'png' ? 'image/png' : 'image/jpeg';
+          const dataUrl = canvas.toDataURL(mime, 0.92);
+          renderedPages.push({ page: i, dataUrl, width: canvas.width, height: canvas.height });
+
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 p-3 flex flex-col';
+          card.innerHTML = `
+            <div class="aspect-[3/4] bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center mb-3">
+              <img src="${dataUrl}" class="max-w-full max-h-full object-contain" alt="Page ${i}" />
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <div>
+                <div class="font-semibold">Page ${i}</div>
+                <div class="text-xs text-slate-500">${canvas.width}×${canvas.height}px</div>
+              </div>
+              <a href="${dataUrl}" download="${(pdfFile.name.replace(/\.pdf$/i,'') || 'document')}-page-${i}.${format}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-sm font-medium">Download</a>
+            </div>
+          `;
+          pdfResults.appendChild(card);
+          pdfStatus.textContent = `Rendered ${i}/${numPages}`;
+          // allow UI to breathe
+          await new Promise(r => setTimeout(r, 0));
+        }
+
+        pdfStatus.textContent = `Done. ${numPages} page(s) rendered.`;
+        if (renderedPages.length > 1) {
+          const zipBtn = document.createElement('button');
+          zipBtn.id = 'pdf-zip';
+          zipBtn.className = 'mt-4 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-sky-600 text-white font-semibold shadow hover:bg-sky-500';
+          zipBtn.textContent = 'Download all as ZIP';
+          zipBtn.addEventListener('click', downloadZip);
+          pdfResultsWrap.appendChild(zipBtn);
+        }
+      } catch (err) {
+        console.error(err);
+        pdfStatus.textContent = 'Error: ' + (err && err.message ? err.message : 'Failed to process PDF');
+        pdfEmpty.classList.remove('hidden');
+      } finally {
+        pdfConvertBtn.disabled = false;
+      }
+    });
+
+    async function downloadZip() {
+      if (!renderedPages.length) return;
+      const zip = new JSZip();
+      const format = pdfFormat.value;
+      pdfStatus.textContent = 'Preparing ZIP...';
+      renderedPages.forEach(p => {
+        const base64 = p.dataUrl.split(',')[1];
+        zip.file(`page-${String(p.page).padStart(3,'0')}.${format}`, base64, { base64: true });
+      });
+      const blob = await zip.generateAsync({ type: 'blob' }, (meta) => {
+        pdfStatus.textContent = `Zipping ${Math.floor(meta.percent)}%`;
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (pdfFile.name.replace(/\.pdf$/i,'') || 'document') + '-images.zip';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      pdfStatus.textContent = 'ZIP downloaded.';
+      toast('ZIP ready');
+    }
+
+    // ---------- Images → PDF ----------
+    const imgInput = $('#img-input');
+    const imgDrop = $('#img-drop');
+    const imgList = $('#img-list');
+    const imgEmpty = $('#img-empty');
+    const imgCount = $('#img-count');
+    const imgGenerate = $('#img-generate');
+    const imgStatus = $('#img-status');
+    const pageSizeSel = $('#page-size');
+    const orientationSel = $('#orientation');
+    const marginInput = $('#margin');
+    const fitSel = $('#fit');
+    const imgClear = $('#img-clear');
+
+    let images = []; // {id, file, url, name}
+
+    function refreshImgList() {
+      imgList.innerHTML = '';
+      images.forEach((img, idx) => {
+        const li = document.createElement('li');
+        li.className = 'group flex items-center gap-3 p-2 rounded-xl bg-white shadow-sm ring-1 ring-slate-200';
+        li.draggable = true;
+        li.dataset.idx = String(idx);
+        li.innerHTML = `
+          <div class="cursor-grab select-none px-2 text-slate-400">≡</div>
+          <img src="${img.url}" class="w-16 h-16 object-cover rounded-lg ring-1 ring-slate-200" alt="" />
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-medium truncate">${img.name}</div>
+            <div class="text-xs text-slate-500">${fmtBytes(img.file.size)} • ${idx+1}/${images.length}</div>
+          </div>
+          <button class="opacity-0 group-hover:opacity-100 transition text-slate-400 hover:text-rose-600" data-remove="${img.id}" title="Remove">✕</button>
+        `;
+        imgList.appendChild(li);
+      });
+      imgCount.textContent = `${images.length} image${images.length===1?'':'s'}`;
+      imgEmpty.classList.toggle('hidden', images.length > 0);
+      imgGenerate.disabled = images.length === 0;
+    }
+
+    function addFiles(fileList) {
+      const arr = Array.from(fileList || []);
+      let added = 0;
+      arr.forEach(f => {
+        if (!f.type.startsWith('image/')) return;
+        const id = Math.random().toString(36).slice(2);
+        const url = URL.createObjectURL(f);
+        images.push({ id, file: f, url, name: f.name });
+        added++;
+      });
+      if (added) {
+        refreshImgList();
+        toast(`Added ${added} image${added===1?'':'s'}`);
+      }
+    }
+
+    imgInput.addEventListener('change', (e) => addFiles(e.target.files));
+    ['dragenter','dragover'].forEach(ev => imgDrop.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      imgDrop.classList.add('ring-2','ring-emerald-400');
+    }));
+    ['dragleave','drop'].forEach(ev => imgDrop.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      imgDrop.classList.remove('ring-2','ring-emerald-400');
+    }));
+    imgDrop.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
+
+    // Drag reorder
+    let dragSrc = null;
+    imgList.addEventListener('dragstart', (e) => {
+      const li = e.target.closest('li');
+      if (!li) return;
+      dragSrc = Number(li.dataset.idx);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    imgList.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      const li = e.target.closest('li');
+      if (li) li.classList.add('ring-2','ring-slate-300');
+    });
+    imgList.addEventListener('dragleave', (e) => {
+      const li = e.target.closest('li');
+      if (li) li.classList.remove('ring-2','ring-slate-300');
+    });
+    imgList.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const li = e.target.closest('li');
+      if (!li || dragSrc === null) return;
+      li.classList.remove('ring-2','ring-slate-300');
+      const dst = Number(li.dataset.idx);
+      if (dst === dragSrc) return;
+      const [moved] = images.splice(dragSrc, 1);
+      images.splice(dst, 0, moved);
+      dragSrc = null;
+      refreshImgList();
+    });
+    imgList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-remove]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-remove');
+      const idx = images.findIndex(i => i.id === id);
+      if (idx > -1) {
+        URL.revokeObjectURL(images[idx].url);
+        images.splice(idx,1);
+        refreshImgList();
+      }
+    });
+
+    imgClear.addEventListener('click', () => {
+      images.forEach(i => URL.revokeObjectURL(i.url));
+      images = [];
+      refreshImgList();
+      imgStatus.textContent = '';
+    });
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+        // In case of cached image, ensure onload fires
+        if (img.complete) resolve(img);
+      });
+    }
+    function imageToDataURL(img, type='image/jpeg', quality=0.92) {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      return canvas.toDataURL(type, quality);
+    }
+
+    imgGenerate.addEventListener('click', async () => {
+      if (!images.length) return;
+      imgGenerate.disabled = true;
+      imgStatus.textContent = 'Preparing PDF...';
+      try {
+        const { jsPDF } = window.jspdf;
+        const pageSize = pageSizeSel.value; // a4, letter, auto
+        const orientation = orientationSel.value;
+        const margin = Math.max(0, parseFloat(marginInput.value || '0'));
+        const fit = fitSel.value; // contain or cover
+        const px2pt = 0.75; // approximate px to pt
+
+        let doc = null;
+
+        for (let i = 0; i < images.length; i++) {
+          const { url } = images[i];
+          const img = await loadImage(url);
+          const iw = img.naturalWidth * px2pt;
+          const ih = img.naturalHeight * px2pt;
+
+          let pageW, pageH, usePt = false;
+
+          if (pageSize === 'auto') {
+            usePt = true;
+            pageW = iw + margin * 2;
+            pageH = ih + margin * 2;
+            const orient = pageW > pageH ? 'landscape' : 'portrait';
+            if (i === 0) {
+              doc = new jsPDF({ orientation: orient, unit: 'pt', format: [pageW, pageH] });
+            } else {
+              doc.addPage([pageW, pageH], orient);
+            }
+          } else {
+            if (!doc) {
+              doc = new jsPDF({ orientation, unit: 'mm', format: pageSize });
+            } else if (i > 0) {
+              doc.addPage();
+            }
+            pageW = doc.internal.pageSize.getWidth();
+            pageH = doc.internal.pageSize.getHeight();
+          }
+
+          const maxW = pageW - margin * 2;
+          const maxH = pageH - margin * 2;
+
+          let drawW = iw, drawH = ih;
+          if (fit === 'contain') {
+            const ratio = Math.min(maxW / iw, maxH / ih, 1);
+            drawW = iw * ratio;
+            drawH = ih * ratio;
+          } else {
+            // cover
+            const ratio = Math.max(maxW / iw, maxH / ih);
+            drawW = iw * ratio;
+            drawH = ih * ratio;
+          }
+
+          const x = (pageW - drawW) / 2;
+          const y = (pageH - drawH) / 2;
+
+          // Convert image to JPEG for smaller PDFs
+          const dataUrl = imageToDataURL(img, 'image/jpeg', 0.92);
+
+          // jsPDF addImage expects width/height in the document's units
+          // For auto case units are pt, for others mm. Our iw/ih are in pt.
+          // When using mm, jsPDF will interpret numbers as mm, which will be too large.
+          // To correct, convert pt to mm when not auto: 1 pt = 0.352777 mm
+          let finalX = x, finalY = y, finalW = drawW, finalH = drawH;
+          if (pageSize !== 'auto') {
+            const pt2mm = 0.352777;
+            finalX = x * pt2mm;
+            finalY = y * pt2mm;
+            finalW = drawW * pt2mm;
+            finalH = drawH * pt2mm;
+          }
+
+          doc.addImage(dataUrl, 'JPEG', finalX, finalY, finalW, finalH, undefined, 'FAST');
+          imgStatus.textContent = `Added ${i + 1} / ${images.length}`;
+          await new Promise(r => setTimeout(r, 0));
+        }
+
+        doc.save('images.pdf');
+        imgStatus.textContent = 'PDF saved.';
+        toast('PDF generated');
+      } catch (err) {
+        console.error(err);
+        imgStatus.textContent = 'Error: ' + (err && err.message ? err.message : 'Failed to generate PDF');
+      } finally {
+        imgGenerate.disabled = false;
+      }
+    });
+
+    // Initial UI state
+    refreshImgList();
+  })();
+  </script>
+</body>
+</html>
